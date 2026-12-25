@@ -1,0 +1,72 @@
+// Native <dialog>: focus trap, Escape and top layer for free.
+// Side, effect (overlay / push / reveal), width and sub menus depend on the style settings (Navigation tab):
+// their CSS is written by the framework (Css\Generator::offcanvas()), not here.
+.bee-offcanvas {
+  --w: min(22rem, 88vw);
+  position: fixed;
+  inset-block: 0;
+  width: var(--w);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bee-body-bg);
+  color: var(--bee-body-color);
+
+  // Head, scrolling body, bottom position kept at the bottom of the panel.
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop { background: rgba(0, 0, 0, .35); }
+
+  // Logo (start, lined up with the body) and close button (end).
+  &-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-block: .75rem;
+    padding-inline: 1.25rem .75rem;
+    border-bottom: 1px solid var(--bs-border-color);
+
+    .bee-icon-btn { flex: none; }
+  }
+
+  &-logo {
+    margin-inline-end: auto;
+    min-width: 0;
+
+    .bee-logo-text { font-size: 1.125rem; }
+    .bee-logo-img { max-width: 100%; }
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &-bot {
+    flex: none;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+}
+
+.bee-offcanvas-toggle {
+  @include bee-desktop-nav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bee-offcanvas { transition: none !important; }
+}

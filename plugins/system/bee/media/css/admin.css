@@ -1,0 +1,4128 @@
+/**
+ * Bee Framework - admin UI of the template style form.
+ * Simple: borders + a few colors. Scoped to pages holding the Bee admin marker.
+ * Supports the Atum light and dark color schemes.
+ */
+
+:root:has(.bee-admin-root) {
+  --b-bg: #ffffff;
+  --b-soft: #f3f4f5;
+  --b-softer: #f6f6f8; 
+  --b-hover: #efece8;
+  --b-line: #d1d2d2;
+  --b-line-strong: #d3cec8;
+  --b-ink: #1e1919;
+  --b-muted: #736c64;
+  --b-accent: #F5A623;
+  --b-accent-ink: #1e1919;
+  --b-blue: #0061fe;
+  --b-danger: #c0392b;
+  --b-danger-ink: #ffffff;   /* text on --b-danger */
+  --b-success: #1a8754;
+  --b-warning: #b76e00;
+  --b-radius: 12px;
+  --b-radius-sm: 8px;
+  --b-focus: 0 0 0 3px rgba(0, 97, 254, .18);
+  --b-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3e%3cpath fill='none' stroke='%23736c64' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='m3 4.5 3 3 3-3'/%3e%3c/svg%3e");
+  --b-rail: 84px;
+  --b-ease: cubic-bezier(.3, .7, .4, 1);   /* switches: quick start, soft landing */
+  --b-header-h: 4.125rem;   /* Joomla header (+ 1px line), also the brand block on top of the rail */
+  /* Buttons: one size for the toolbar and the Bee buttons (.bee-btn) */
+  --b-btn-h: 2.25rem;
+  --b-btn-px: .875rem;
+  --b-btn-font: 500 .875rem/1.2 var(--b-font);
+  /* Text: section title (+ line under it), field label, description */
+  --b-title-font: 600 1.125rem/1.4 var(--b-font);
+  /* Title of a tab's content (Site Settings, Navigation, Layouts...): one size whatever its tag. */
+  --b-tab-title-font: 600 1.5rem/1.2 var(--b-font);
+  --b-tab-title-tracking: -.01em;
+  --b-tab-title-pt: 1.25rem;   /* space above the title of every tab (sub tabs, legend, Menu Assignment) */
+  --b-label-font: 600 .9375rem/1.4 var(--b-font);
+  --b-desc-font: 400 .875rem/1.5 var(--b-font);
+  /* Section: title (--b-title-font, a line under it), its description, and the titles of groups inside it */
+  --b-section-desc-font: 400 .8125rem/1.55 var(--b-font);
+  --b-section-desc-color: color-mix(in srgb, var(--b-ink) 72%, var(--b-muted));
+  --b-subtitle-font: 600 .9375rem/1.4 var(--b-font);
+  --b-help-font: 400 .75rem/1.5 var(--b-font);  /* field description (.form-text) */
+  --b-section-gap: 2.5rem;
+  --b-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-color-scheme="dark"]:has(.bee-admin-root) {
+  --b-bg: #151413;
+  --b-soft: #1d1c1a;
+  --b-softer: #1a1918;
+  --b-hover: #262422;
+  --b-line: #34312e;
+  --b-line-strong: #4a4642;
+  --b-ink: #f2f0ed;
+  --b-muted: #a8a29b;
+  --b-accent: #c8f169;
+  --b-accent-ink: #1e1919;
+  --b-blue: #5c9dff;
+  --b-danger: #f07167;
+  --b-danger-ink: #1e1919;
+  --b-success: #4cc38a;
+  --b-warning: #f5b14c;
+  --b-focus: 0 0 0 3px rgba(92, 157, 255, .3);
+  --b-select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3e%3cpath fill='none' stroke='%23a8a29b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='m3 4.5 3 3 3-3'/%3e%3c/svg%3e");
+}
+
+/* Atum paints the body light blue (body.admin, loaded after this file): it shows under short tabs. */
+body.admin:has(.bee-admin-root) {
+  background-color: var(--b-bg);
+}
+
+/* CodeMirror (Custom CSS): neutral active line instead of light blue. A tint of the text color, so it suits
+   the editor's light and dark (oneDark) themes alike, whichever one the editor picked when it started. */
+body:has(.bee-admin-root) .cm-editor {
+  & .cm-activeLine,
+  & .cm-activeLineGutter { background-color: color-mix(in srgb, currentColor 5%, transparent); }
+}
+
+body:has(.bee-admin-root) {
+  /* ------------------------------------------------------------ Page */
+  & .container-main,
+  & #content,
+  & .subhead {
+    background: var(--b-bg);
+  }
+
+  & #content,
+  & .subhead {
+    color: var(--b-ink);
+    font-family: var(--b-font);
+    font-size: .875rem;
+    line-height: 1.5;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Room for the rail pinned to the left edge */
+  & .container-main {
+    padding-inline-start: var(--b-rail);
+  }
+
+  #header {
+    background: var(--b-bg);
+    border-bottom: 1px solid var(--b-line);
+    color: var(--b-ink);
+  }
+
+  #header .logo {
+    background: var(--b-bg);
+  }
+
+  #header .page-title {
+    color: var(--b-ink);
+  }
+
+  /* With the rail: the rail runs from the top of the window and holds the brand, the header starts after it,
+     title on the left (aligned with the toolbar), header links as Bee buttons. */
+  &.bee-has-rail #header {
+    padding-inline-start: var(--b-rail);
+
+    & .header-inside {
+      min-height: var(--b-header-h);
+      padding-inline: 2rem 1.5rem;
+      gap: 1rem;
+    }
+
+    & .header-title,
+    & .header-title > .d-flex {
+      padding: 0;
+      margin: 0;
+    }
+
+    & .logo {
+      display: none;
+    }
+
+    & .container-title {
+      padding: 0;
+      margin: 0;
+    }
+
+    & .page-title {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      margin: 0;
+      padding: 0;
+      font: 600 1.25rem/1.3 var(--b-font);
+      letter-spacing: -.01em;
+
+      & [class^="icon-"],
+      & [class*=" icon-"] {
+        font-size: 1.0625rem;
+        color: var(--b-muted);
+      }
+    }
+
+    & .header-items {
+      align-items: center;
+      gap: .5rem;
+      margin-inline-end: 0;
+    }
+
+    & .header-item {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    & .header-item-content {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      height: var(--b-btn-h);
+      min-height: 0;
+      margin: 0;
+      padding: 0 var(--b-btn-px);
+      border: 1px solid transparent;
+      border-radius: var(--b-radius-sm);
+      background: transparent;
+      color: var(--b-muted);
+      font: var(--b-btn-font);
+      text-decoration: none;
+      box-shadow: none;
+      transition: background-color .15s, border-color .15s, color .15s;
+
+      & .header-item-icon {
+        display: contents;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+      }
+
+      & .header-item-icon > span,
+      & .header-item-text > [class^="icon-"] {
+        display: inline-block;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+        font-size: .875rem;
+        color: inherit;
+      }
+
+      & .header-item-text {
+        display: flex;
+        align-items: center;
+        gap: .375rem;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+      }
+    }
+
+    /* Link to the site: a button link (as Template info / Support in Overview): no frame, ink text
+       underlined by a hairline; blue on hover */
+    & a.header-item-content {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      color: var(--b-ink);
+      flex-direction: row-reverse;
+      height: auto;
+      padding: 0;
+
+      & .header-item-text {
+        border-bottom: 1px solid currentColor;
+        padding-bottom: .25rem;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: transparent;
+        color: var(--b-blue);
+      }
+
+      &:focus-visible {
+        outline: 0;
+        box-shadow: var(--b-focus);
+      }
+    }
+
+  }
+
+  /* The version is shown at the bottom of the rail (shell.js) */
+  &.bee-has-version #header .header-item:has(.joomlaversion) {
+    display: none;
+  }
+
+  #subhead-container {
+    background-color: var(--b-softer);
+  }
+
+  /* Sticky toolbar as tall as the brand block: once scrolled, its line meets the brand line */
+  &.bee-has-rail #subhead-container {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--b-header-h) + 1px);
+
+    & > * {
+      flex: 1;
+    }
+  }
+
+  /* ------------------------------------------------------------ Toolbar */
+  & .subhead {
+    border-bottom: 1px solid var(--b-line);
+    box-shadow: none;
+  }
+
+  /* Joomla toolbar buttons = Bee buttons: same height, font, radius, icon size. */
+  & #toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    height: var(--b-btn-h);
+    min-height: var(--b-btn-h);
+    margin-block: .3125rem;
+    padding: 0 var(--b-btn-px);
+    border: 1px solid var(--b-line-strong);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: var(--b-btn-font);
+    box-shadow: none;
+    transition: background-color .15s, border-color .15s;
+
+    &:hover { background: var(--b-hover); }
+    &:focus-visible { outline: 0; box-shadow: var(--b-focus); }
+
+    & [class^="icon-"],
+    & [class*=" icon-"] {
+      width: 1em;
+      margin: 0;
+      color: inherit;
+      font-size: .875rem;
+      line-height: 1;
+      text-align: center;
+    }
+  }
+
+  /* Primary action */
+  & #toolbar .button-apply {
+    background: var(--b-ink);
+    border-color: var(--b-ink);
+    color: var(--b-bg);
+
+    &:hover { background: var(--b-ink); opacity: .88; }
+  }
+
+  /* Split button (Save & Close + menu): one control, a single line between the two parts.
+     Markup: .btn-group > button.dropdown-toggle-split (shown after), joomla-toolbar-button > .btn, .dropdown-menu */
+  & #toolbar .dropdown-save-group {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0;
+
+    & > joomla-toolbar-button > .btn {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    & > .dropdown-toggle-split {
+      justify-content: center;
+      width: var(--b-btn-h);
+      margin-inline: 0;
+      padding: 0;
+      border-inline-start: 0;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+
+      & [class*="icon-"] { font-size: .625rem; }
+      &::after { content: none; }
+      &[aria-expanded="true"] { background: var(--b-hover); }
+    }
+
+    & > .dropdown-menu {
+      min-width: 12rem;
+      margin-top: .375rem !important;
+      padding: .25rem;
+      border: 1px solid var(--b-line);
+      border-radius: var(--b-radius-sm);
+      background: var(--b-bg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+    }
+
+    & .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      width: 100%;
+      padding: .5rem .625rem;
+      border-radius: 6px;
+      color: var(--b-ink);
+      font: 400 .875rem/1.4 var(--b-font);
+
+      & [class*="icon-"] { width: 1em; margin: 0; color: var(--b-muted); font-size: .875rem; }
+
+      &:hover,
+      &:focus-visible { background: var(--b-hover); color: var(--b-ink); outline: 0; }
+    }
+  }
+
+  /* ------------------------------------------------------------ Style name */
+  & #style-form > .row.title-alias,
+  & #style-form .form-inline-header {
+    margin-bottom: 1.5rem;
+  }
+
+  & #jform_title {
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    border-color: transparent;
+    background: transparent;
+    padding-left: .5rem;
+
+    &:hover {
+      border-color: var(--b-line);
+    }
+
+    &:focus {
+      border-color: var(--b-line-strong);
+    }
+  }
+
+  /* ------------------------------------------------------------ Shell: sidebar of groups (shell.js) */
+  /* Field labels only: pills / chips color their own labels */
+  & #content .control-label,
+  & #content .control-label label,
+  & #content legend {
+    color: var(--b-ink);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  & .bee-shell,
+  & .main-card.bee-shell {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Rail: icon + small label, pinned to the left edge (top follows the header, see shell.js) */
+  & .bee-side {
+    background: var(--b-soft);
+    border-inline-end: 1px solid var(--b-line);
+    position: fixed;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: var(--b-rail);
+    padding: 1rem 0;
+    z-index: 1030;   /* over the Joomla header (1020) */
+  }
+
+  /* Brand: as tall as the header, its line continues the header line */
+  & .bee-side-brand {
+    flex: none;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    height: calc(var(--b-header-h) + 1px);   /* + the header's bottom line */
+    margin: -1rem 0 0;
+    border-bottom: 1px solid var(--b-line);
+
+    & img {
+      display: block;
+      width: 2.5rem;
+      height: auto;
+      max-height: calc(var(--b-header-h) - 1rem);
+    }
+  }
+
+  /* Joomla version: mark on top, number under it */
+  & .bee-side-version {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    margin-top: auto;
+    color: var(--b-muted);
+    font: 500 11px/1.2 var(--b-font);
+    font-variant-numeric: tabular-nums;
+
+    & .icon-joomla {
+      font-size: .875rem;
+      line-height: 1;
+    }
+  }
+
+
+  & .bee-side-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    width: 100%;
+    padding: 0 .25rem;
+    border: 0;
+    background: transparent;
+    color: var(--b-muted);
+    font: 600 11px/1.2 var(--b-font);
+    text-align: center;
+    cursor: pointer;
+
+    & .bee-side-icon {
+      border-radius: var(--b-radius-sm);
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1;
+      transition: background-color .15s;
+    }
+
+    /* Full label under the icon, on two lines when needed */
+    & span {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    &:hover {
+      color: var(--b-ink);
+
+      & .bee-side-icon {
+        background: var(--b-bg);
+        color: var(--b-accent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 0;
+
+      & .bee-side-icon {
+        box-shadow: var(--b-focus);
+      }
+    }
+
+    &.is-active {
+      color: var(--b-ink);
+      font-weight: 500;
+
+      & .bee-side-icon {
+        background: var(--b-accent);
+        color: var(--b-bg);
+      }
+    }
+
+    /* Label too long for the rail: icon only, label in a tooltip */
+    &.is-iconic span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    &[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: 50%;
+      inset-inline-start: calc(100% - .25rem);
+      z-index: 1;
+      padding: .375rem .625rem;
+      border-radius: 6px;
+      background: var(--b-ink);
+      color: var(--b-bg);
+      font-size: .75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-4px, -50%);
+      transition: opacity .12s, transform .12s;
+    }
+
+    &[data-tip]:hover::after,
+    &[data-tip]:focus-visible::after {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+  }
+
+  & #myTab {
+    display: block;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    & > [role="tablist"] {
+      display: none;
+    }
+
+    & > joomla-tab-element {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* Sub tabs: groups with more than one fieldset. Text tabs on a hairline, active = ink underline */
+  & .bee-subtabs {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 1.75rem;
+    padding-top: var(--b-tab-title-pt);
+    border-bottom: 1px solid var(--b-line);
+  }
+
+  & .bee-subtabs-title {
+    margin-bottom: 1.25rem;
+    font: var(--b-tab-title-font);
+    letter-spacing: var(--b-tab-title-tracking);
+    color: var(--b-ink);
+  }
+
+  & .bee-subtabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+  }
+
+  & .bee-subtabs-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: -1px;
+    padding: .75rem 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--b-ink);
+    font: 500 .9375rem/1.4 var(--b-font);
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+    position: relative;
+
+    &::after {
+      border-radius: 2px 2px 0 0;
+      content: "";
+      display: block;
+      height: 3px;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    &:hover {
+      color: var(--b-ink);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: var(--b-focus);
+    }
+
+    &.is-active {
+      color: var(--b-ink);
+
+      &::after {
+        background: var(--b-accent);
+      }
+    }
+  }
+
+  & .bee-subtabs-icon {
+    font-size: .875rem;
+    line-height: 1;
+  }
+
+  /* Tab shared by all the styles of the template (fieldset global="true" / "file"): colored icon */
+  & .bee-subtabs-tab.is-global .bee-subtabs-icon {
+    color: var(--b-success);
+  }
+
+  /* The sub tab already names the fieldset */
+  & joomla-tab-element.has-subtabs > fieldset.options-form > legend {
+    display: none;
+  }
+
+  /* Columns (note fields with class bee-heading-col): Typography page / headings / menu */
+  & .bee-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+
+  & .bee-col {
+    min-width: 0;
+    border-inline-end: 1px solid var(--b-line);
+
+    &:last-child {
+      border-inline-end: 0;
+    }
+
+    & .control-group,
+    &.bee-col .control-group {
+      grid-template-columns: minmax(0, 1fr);
+      gap: .375rem;
+      padding-inline: 1.25rem;
+    }
+
+    & .control-group > .control-label {
+      padding-top: 0;
+    }
+
+    & .controls {
+      min-width: 0;
+    }
+
+    & .controls > .form-control,
+    & .controls > .form-select {
+      max-width: none;
+    }
+  }
+
+  /* Overview (Details tab): information on the left, no frame; style name + default in a box on the right */
+  & .bee-details,
+  & .bee-details > .row {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  & .bee-details > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.5rem;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+
+    & > [class*="col-"] {
+      width: auto;
+      max-width: none;
+      padding: 0;
+    }
+
+    & > .col-lg-9 {
+      padding-top: var(--b-tab-title-pt);
+    }
+
+    & > .col-lg-3 {
+      margin-top: var(--b-tab-title-pt);
+      padding: 1.25rem;
+      border: 1px solid var(--b-line);
+      border-radius: var(--b-radius-sm);
+      background: var(--b-soft);
+    }
+
+    & > .col-lg-3 .control-group {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    & > .col-lg-3 .control-group + .control-group {
+      margin-top: 1rem;
+    }
+
+    & > .col-lg-3 fieldset.form-vertical {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  /* Style name, moved into Overview by shell.js */
+  & .bee-style-name {
+    & .control-label {
+      padding-top: 0;
+      margin-bottom: .375rem;
+    }
+
+    & #jform_title {
+      width: 100%;
+      padding-inline-start: .75rem;
+      border-color: var(--b-line-strong);
+      background: var(--b-bg);
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+  }
+
+  & .bee-sep {
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--b-line);
+    opacity: 1;
+  }
+
+  & .bee-default-head {
+    margin-bottom: 1rem;
+
+    & h3 {
+      margin: 0 0 .25rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    & p {
+      margin: 0;
+      color: var(--b-muted);
+      font-size: .8125rem;
+    }
+  }
+
+  & .bee-overview {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  & .bee-overview-body {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  & .bee-overview-preview {
+    width: 100%;
+    max-width: 560px;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+  }
+
+  & .bee-overview-kicker {
+    margin: 0 0 .25rem;
+    color: var(--b-muted);
+    font-size: .75rem;
+    font-weight: 400;
+  }
+
+  & .bee-overview-name {
+    margin: 0 0 .75rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+  }
+
+  & .bee-overview-desc {
+    max-width: 62ch;
+    color: var(--b-muted);
+
+    & p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Version, framework, date, author: a list, an icon before each line */
+  & .bee-overview-meta {
+    display: grid;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      border-bottom: 1px dashed var(--b-line);
+      display: grid;
+      grid-template-columns: 1.25rem 7rem minmax(0, 1fr);
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 1rem .5rem 0;
+    }
+
+    & i {
+      color: var(--b-muted);
+      font-size: .875rem;
+      text-align: center;
+    }
+
+    & .bee-overview-meta-label {
+      color: var(--b-muted);
+    }
+
+    & .bee-overview-meta-value {
+      color: var(--b-ink);
+      font-weight: 600;
+    }
+  }
+
+
+  & .bee-overview-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+
+    /* Links, as the header link to the site: icon, then the label underlined (the line stays under the text) */
+    & .bee-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 0;
+      background: transparent !important;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      color: var(--b-ink);
+      text-decoration: none;
+    }
+
+    & .bee-btn-text {
+      padding-bottom: .25rem;
+      border-bottom: 1px solid currentColor;
+    }
+
+    & .bee-btn:focus-visible { box-shadow: none; }
+    & .bee-btn:focus-visible .bee-btn-text { border-radius: 2px; box-shadow: var(--b-focus); }
+
+    /* Atum adds an "external link" icon (::before) to every target="_blank" link: our own icon is enough */
+    & a[target="_blank"]::before {
+      content: none;
+      display: none;
+    }
+
+    /* Centered on the label, not on the label and its underline space */
+    & .bee-btn i {
+      margin-bottom: .375rem;
+      font-size: .875rem;
+      line-height: 1;
+    }
+  }
+
+  /* ------------------------------------------------------------ Fieldsets => bordered panels */
+  joomla-field-media {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+  }
+
+  joomla-field-media .field-media-preview {
+    border: 1px solid var(--b-line);
+    background: var(--b-softer);
+    border-radius: .5rem;
+  }
+
+  /* Path + buttons in one framed control, like the other fields: Select = Bee button, clear = small icon button */
+  joomla-field-media .input-group {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .25rem;
+    min-height: 0;
+    padding: 2px;
+    border: 1px solid var(--b-line-strong);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+
+    &:focus-within { border-color: var(--b-ink); box-shadow: var(--b-focus); }
+  }
+
+  joomla-field-media .input-group input[type="text"] {
+    height: 2.25rem;
+    min-height: 0 !important;
+    padding-block: 0;
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none !important;
+    color: var(--b-ink);
+    font-size: .875rem;
+  }
+
+  joomla-field-media .input-group .btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0 .75rem;
+    border: 1px solid var(--b-line-strong);
+    border-radius: 6px !important;
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: var(--b-btn-font);
+    box-shadow: none;
+
+    &:hover { background: var(--b-hover); color: var(--b-ink); }
+    &:focus-visible { outline: 0; box-shadow: var(--b-focus); }
+  }
+
+  /* "Select": dark by default, accent on hover; 2px inside the frame */
+  joomla-field-media .input-group .button-select {
+    height: 2.25rem;
+    padding: 0 1.125rem;
+    border-color: var(--b-ink);
+    background: var(--b-ink);
+    color: var(--b-bg);
+    transition: background-color .15s, border-color .15s, color .15s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--b-accent);
+      background: var(--b-accent);
+      color: var(--b-accent-ink);
+    }
+  }
+
+  /* "Clear" (.btn-danger): danger color, a little darker on hover */
+  joomla-field-media .input-group .button-clear {
+    height: 2.25rem;
+    border-color: var(--b-danger);
+    background: var(--b-danger);
+    color: var(--b-danger-ink);
+
+    &:hover,
+    &:focus-visible {
+      border-color: color-mix(in srgb, var(--b-danger) 85%, #000);
+      background: color-mix(in srgb, var(--b-danger) 85%, #000);
+      color: var(--b-danger-ink);
+    }
+  }
+
+  & joomla-tab-element > fieldset.options-form,
+  & joomla-tab-element > .row,
+  & #assignment > * {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius);
+    background: var(--b-bg);
+  }
+
+  /* Fieldsets: no frame, rows sit flush with the sub tabs */
+  & joomla-tab-element > fieldset.options-form {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    & > .form-grid > .control-group {
+      padding-inline: 0;
+    }
+
+    & .bee-wide-field {
+      padding-inline: 0;
+    }
+
+    & .bee-wide-field.bee-subform {
+      border: 0;
+    }
+
+    & .control-group:has(.bee-heading) {
+      padding: var(--b-section-gap) 0 .5rem;
+      background: transparent;
+    }
+
+    & .bee-col .control-group:first-child:has(.bee-heading) {
+      padding-top: .25rem;
+    }
+
+    /* First section right under the page title (legend) */
+    & > .form-grid > .control-group:first-child:has(.bee-heading) {
+      padding-top: 1.5rem;
+    }
+
+    & .bee-col .control-group:has(.bee-heading) {
+      padding-inline: 1.25rem;
+    }
+
+    & .bee-col:first-child .control-group {
+      padding-inline-start: 0;
+    }
+
+    & .bee-col:last-child .control-group {
+      padding-inline-end: 0;
+    }
+  }
+
+  & joomla-tab-element > .row {
+    padding: var(--b-tab-title-pt) 1.5rem 1.5rem;
+    margin-inline: 0;
+  }
+
+  /* ------------------------------------------------------------ Menu Assignment (Joomla markup)
+     legend, div > [label "Menu Selection", .btn-toolbar (Toggle All), #menu-assignment > ul.menu-links >
+     li > .menu-links-block > [button Toggle, h5 menu title, label.checkbox > input ...]] */
+  & #assignment > fieldset.options-form {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    & > legend {
+      margin-bottom: 1.5rem;
+      padding: var(--b-tab-title-pt) 0 1.25rem;
+    }
+
+    & > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1rem;
+    }
+
+    & #jform_menuselect-lbl {
+      flex: 1;
+      margin: 0;
+      color: var(--b-ink);
+      font: 600 .9375rem/1.4 var(--b-font);
+    }
+
+    & .btn-toolbar { margin: 0; }
+  }
+
+  /* Small Bee buttons: Toggle All Selections / Toggle Selection */
+  & #assignment .jform-rightbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 2rem;
+    margin: 0;
+    padding: 0 .75rem;
+    border: 1px solid var(--b-line-strong);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: 500 .8125rem/1 var(--b-font);
+    box-shadow: none;
+
+    &:hover { background: var(--b-hover); }
+    &:focus-visible { outline: 0; box-shadow: var(--b-focus); }
+
+    & [class*="icon-"] { margin: 0; color: var(--b-muted); font-size: .75rem; }
+  }
+
+  & #assignment .menu-assignment {
+    flex: 0 0 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* One card per menu, masonry: columns let short cards slot under each other instead of
+     stretching to the tallest card of a grid row */
+  & #assignment .menu-links {
+    display: block;
+    column-count: 4;   /* ≥1200px 4, 992–1199px 3, tablet 2, mobile 1 */
+    column-gap: 1rem;
+
+    @media (max-width: 1199.98px) { column-count: 3; }
+    @media (max-width: 991.98px) { column-count: 2; }
+    @media (max-width: 575.98px) { column-count: 1; }
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: block;
+      margin: 0 0 1rem;
+      padding: 0;
+      border: 0;
+      break-inside: avoid;
+    }
+  }
+
+  & #assignment .menu-links-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;   /* items stack from the top, no spreading of wrapped lines */
+    margin: 0;
+    padding: 0 0 .5rem;
+    overflow: hidden;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius);
+    background: var(--b-bg);
+
+    & > h5 {
+      order: 1;
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: .875rem 1rem;
+      color: var(--b-ink);
+      font: 600 .9375rem/1.4 var(--b-font);
+    }
+
+    /* Toggle Selection: plain text button, centred on the card title */
+    & > .jform-rightbtn {
+      background: none;
+      border: 0;
+      border-radius: 0;
+      order: 2;
+      align-self: center;
+      min-height: 0;
+      margin-inline-end: 1rem;
+      margin-bottom: 0 !important;
+      padding: 0;
+      line-height: 1.4;
+
+      &:hover {
+        background: none;
+        color: var(--b-blue);
+
+        & [class*="icon-"] { color: currentColor; }
+      }
+
+      &:focus-visible {
+        border-radius: 2px;
+      }
+    }
+
+    /* header line under the title + button */
+    &::after {
+      content: "";
+      order: 3;
+      flex: 0 0 100%;
+      height: 0;
+      margin-bottom: .375rem;
+      border-top: 1px solid var(--b-line);
+    }
+
+    & > label.checkbox {
+      order: 4;
+      flex: 0 0 calc(100% - .75rem);   /* full row minus the side margins: the hover stays inside the card */
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      margin: 0 .375rem;
+      padding: .4375rem .625rem;
+      border-radius: 6px;
+      color: var(--b-ink);
+      font: 400 .875rem/1.4 var(--b-font);
+      cursor: pointer;
+
+      &:hover { background: var(--b-hover); }
+      &:has(input:checked) { font-weight: 500; }
+    }
+  }
+
+  & #assignment .form-check-input {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    border: 1px solid var(--b-line-strong);
+    border-radius: 4px;
+    background-color: var(--b-bg);
+    box-shadow: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--b-blue);
+      background-color: var(--b-blue);
+    }
+
+    &:focus-visible { outline: 0; box-shadow: var(--b-focus); }
+  }
+
+  & fieldset.options-form > legend {
+    float: none;
+    width: 100%;
+    margin: 0;
+    padding: var(--b-tab-title-pt) 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--b-line);
+    font: var(--b-tab-title-font);
+    letter-spacing: var(--b-tab-title-tracking);
+    color: var(--b-ink);
+    background: transparent;
+  }
+
+  & fieldset.options-form > .form-grid {
+    display: block;
+    padding: 0;
+  }
+
+  & .options-form .control-group {
+    display: grid;
+    grid-template-columns: minmax(180px, 320px) minmax(0, 1fr);
+    gap: .25rem 2.5rem;
+    align-items: start;
+    margin: 0;
+    padding: .75rem 1.5rem;
+    border-bottom: 0;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    /* showon: Joomla hides the row with class "hidden"; the display above would win */
+    &.hidden {
+      display: none;
+    }
+
+    /* Field label (a <label>, or a <span> for radios / switchers) */
+    & > .control-label,
+    & > .control-label > label,
+    & > .control-label > span {
+      width: auto;
+      color: var(--b-ink);
+      font: var(--b-label-font);
+    }
+
+    & > .control-label {
+      padding-top: .5rem;
+    }
+
+    & > .controls {
+      min-width: 0;
+      margin: 0;
+    }
+
+    /* Field description */
+    & .form-text,
+    & small.form-text,
+    & .hide-aware-inline-help {
+      display: block;
+      margin-top: .25rem;
+      color: var(--b-muted);
+      font: var(--b-help-font);
+    }
+
+    & .controls > .form-control,
+    & .controls > .input-group {
+      max-width: 420px;
+    }
+
+    /* Dropdowns hold short values (Hover, 992px, End...): no need for a text field's width. */
+    & .controls > .form-select {
+      max-width: 240px;
+    }
+  }
+
+  /* Sub heading rows (note fields with class bee-heading) */
+  /* Section title (note fields with class bee-heading): title, a line under it, then its description */
+  & .options-form .control-group:has(.bee-heading) {
+    display: block;
+    padding: var(--b-section-gap) 1.5rem .5rem;
+    background: transparent;
+
+    /* Joomla's note layout: <h3>title</h3> then the description as bare text (or <p>) */
+    /* Description: a step smaller than the field descriptions, and darker than muted so it stays easy to read */
+    & .alert,
+    & .bee-heading {
+      background: transparent;
+      border: 0;
+      color: var(--b-section-desc-color);
+      font: var(--b-section-desc-font);
+      margin: 0;
+      padding: 0;
+    }
+
+    & h3,
+    & h4 {
+      border-bottom: 1px solid var(--b-line);
+      color: var(--b-ink);
+      margin: 0 0 .5rem;
+      padding: 0 0 .25rem;
+      font: var(--b-title-font);
+      letter-spacing: -.005em;
+    }
+
+    & :is(h3, h4):not(:last-child) {
+      margin-bottom: .75rem;
+    }
+
+    & p {
+      margin: 0;
+      color: inherit;
+      font: inherit;
+    }
+
+    & p + p {
+      margin-top: .5rem;
+    }
+
+    & code {
+      padding: .0625rem .3125rem;
+      border-radius: var(--b-radius-sm);
+      background: var(--b-soft);
+      color: var(--b-ink);
+      font: 500 .8125rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  }
+
+  /* Page title (legend) straight above a section title: one line only, the section's */
+  & fieldset.options-form:has(> .form-grid > .control-group:first-child .bee-heading) > legend {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+
+  /* ------------------------------------------------------------ Accordion of long tabs (shell.js accordion())
+     One section open at most. The section title keeps its look (title, line under it); the whole title area is
+     clickable (title, description, chevron) and toggles the section; the chevron on the right is the visible
+     control: a small framed square, ink once open.
+     Folded rows carry hidden="until-found" (find in page still opens them). */
+  /* 1rem between the toggle and the line under the title */
+  & .options-form .control-group.bee-acc-head :is(h3, h4) {
+    padding-bottom: 1rem;
+  }
+
+  & .bee-acc-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0;
+    }
+  }
+
+  & .options-form .control-group.bee-acc-head {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  & .bee-acc-title {
+    min-width: 0;
+  }
+
+  & .bee-acc-chip {
+    padding: .0625rem .5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--b-blue) 12%, transparent);
+    color: var(--b-blue);
+    font: 500 .6875rem/1.5 var(--b-font);
+    letter-spacing: .01em;
+  }
+
+  & .bee-acc-chevron {
+    display: grid;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-inline-start: auto;
+    place-items: center;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-softer);
+    color: var(--b-muted);
+    font-size: .75rem;
+    transition: border-color .3s var(--b-ease), background-color .3s var(--b-ease), color .3s var(--b-ease);
+
+    &::before {
+      transition: transform .3s var(--b-ease);
+    }
+  }
+
+  & .bee-acc-head:hover .bee-acc-chevron {
+    border-color: var(--b-ink);
+    color: var(--b-ink);
+  }
+
+  & .bee-acc-toggle:focus-visible .bee-acc-chevron {
+    border-color: var(--b-blue);
+    box-shadow: var(--b-focus);
+  }
+
+  /* Open: the color of the text (ink), like the titles; light on the dark scheme */
+  & .bee-acc-head.is-open .bee-acc-chevron {
+    border-color: var(--b-ink);
+    background: var(--b-ink);
+    color: var(--b-bg);
+
+    &::before {
+      display: inline-block;
+      transform: rotate(180deg);
+    }
+  }
+
+  /* hidden="until-found" needs a box (Bootstrap's [hidden] is display:none): an empty one */
+  & .bee-acc-row[hidden="until-found"] {
+    display: block !important;
+    height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden;
+  }
+
+  & .bee-acc-row.is-entering {
+    animation: bee-acc-in .3s var(--b-ease);
+  }
+
+  /* ------------------------------------------------------------ System messages
+     Joomla's <joomla-alert> as a Bee card: white (page) background, border and icon in the type color, Inter 14px,
+     muted close button. Markup: button.joomla-alert--close, .alert-heading (icon), .alert-wrapper.
+     :is(#system-message-container, *) has the weight of an id: Atum styles "#system-message-container joomla-alert". */
+  & :is(#system-message-container, *) joomla-alert {
+    --b-alert: var(--b-blue);
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    margin: 0 0 .75rem;
+    padding: .75rem .75rem .75rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--b-alert) 30%, var(--b-line));
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: 400 .875rem/1.5 var(--b-font);
+    box-shadow: none;
+
+    --b-alert-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 11v5M12 8h.01'/%3e%3c/svg%3e");
+
+    &[type="success"] { --b-alert: var(--b-success); --b-alert-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='m8.5 12 2.5 2.5 4.5-5'/%3e%3c/svg%3e"); }
+    &[type="warning"] { --b-alert: var(--b-warning); --b-alert-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z'/%3e%3cpath d='M12 9.5v4M12 17h.01'/%3e%3c/svg%3e"); }
+    &[type="danger"],
+    &[type="error"] { --b-alert: var(--b-danger); --b-alert-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='m9 9 6 6M15 9l-6 6'/%3e%3c/svg%3e"); }
+
+    & .alert-heading {
+      order: 1;
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.25rem;
+      height: 1.3125rem;
+      margin: 0;
+      padding: 0;
+      background: none;
+      color: var(--b-alert);
+      font-size: 1rem;
+      line-height: 1;
+
+      /* Atum's icons are images with a fixed color: the same shapes as masks, in the type color. */
+      & > span:not(.visually-hidden) {
+        display: block;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0;
+        background: var(--b-alert);
+        -webkit-mask: var(--b-alert-icon) center / contain no-repeat;
+        mask: var(--b-alert-icon) center / contain no-repeat;
+
+        &::before { content: none; }
+      }
+    }
+
+    & .alert-wrapper {
+      order: 2;
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      background: none;
+    }
+
+    & .alert-message {
+      margin: 0;
+      padding: 0;
+      color: inherit;
+      font-size: .875rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+
+      & + .alert-message { margin-top: .25rem; }
+    }
+
+    & .alert-link,
+    & a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+    & .joomla-alert--close,
+    & .joomla-alert-button--close {
+      order: 3;
+      flex: none;
+      position: static;
+      float: none;
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: -.0938rem 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      color: var(--b-muted);
+      font-size: 1.125rem;
+      line-height: 1;
+      opacity: 1;
+      text-shadow: none;
+      cursor: pointer;
+
+      &:hover { background: var(--b-hover); color: var(--b-ink); }
+      &:focus-visible { outline: 0; box-shadow: var(--b-focus); }
+    }
+  }
+
+  /* ------------------------------------------------------------ Controls */
+  & #content .form-control,
+  & #content .form-select {
+    min-height: 2.5rem;
+    font-size: .875rem;
+    border: 1px solid var(--b-line-strong);
+    border-radius: var(--b-radius-sm);
+    background-color: var(--b-bg);
+    color: var(--b-ink);
+    box-shadow: none;
+
+    &:focus {
+      border-color: var(--b-ink);
+      box-shadow: var(--b-focus);
+    }
+
+    &::placeholder {
+      color: var(--b-muted);
+      opacity: .7;
+    }
+  }
+
+  /* Small chevron instead of Atum's wide select background */
+  & #content .form-select:not([multiple], [size]:not([size="1"])) {
+    padding-inline-end: 2.25rem;
+    background-image: var(--b-select-arrow);
+    background-size: 1rem 1rem;
+    background-position: right .875rem center;
+    background-repeat: no-repeat;
+  }
+
+  [dir="rtl"] & #content .form-select:not([multiple], [size]:not([size="1"])) {
+    background-position: left .875rem center;
+  }
+
+  /* Radios as pills (class="bee-pills" on the field) */
+  & .bee-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+    & .form-check {
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+    }
+
+    & .form-check-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    & .form-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .375rem;
+      padding: .5rem 1rem;
+      border: 1px solid var(--b-line-strong);
+      border-radius: 999px;
+      background: var(--b-bg);
+      color: var(--b-ink);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .15s, border-color .15s;
+
+      &:hover {
+        background: var(--b-hover);
+      }
+    }
+
+    & .form-check-input:checked + .form-check-label {
+      background: var(--b-ink);
+      border-color: var(--b-ink);
+      color: var(--b-bg);
+    }
+
+    & .form-check-input:focus-visible + .form-check-label {
+      box-shadow: var(--b-focus);
+    }
+  }
+
+  /* Joomla switcher => "Yes ( o)" : state label first, then a blue pill toggle.
+     Core mechanics kept: both radios lie over the toggle, the unchecked one on top takes the click. */
+  & .switcher {
+    --bee-sw-label: 2.75rem;
+    --bee-sw-w: 44px;
+    --bee-sw-h: 24px;
+    width: calc(var(--bee-sw-label) + var(--bee-sw-w));
+    height: var(--bee-sw-h);
+
+    & input {
+      inset-inline-start: var(--bee-sw-label);
+      width: var(--bee-sw-w);
+      height: var(--bee-sw-h);
+    }
+
+    & label {
+      min-width: 0;
+      width: var(--bee-sw-label);
+      margin: 0;
+      color: var(--b-ink);
+      font-size: .875rem;
+      line-height: var(--bee-sw-h);
+      inset-inline-start: 0;
+    }
+
+    & .toggle-outside {
+      inset-inline-start: var(--bee-sw-label);
+      width: var(--bee-sw-w);
+      height: var(--bee-sw-h);
+      border: 0;
+      border-radius: 999px;
+      background: var(--b-line-strong);
+    }
+
+    & .toggle-inside {
+      top: 3px;
+      left: 3px;
+      width: calc(var(--bee-sw-h) - 6px);
+      height: calc(var(--bee-sw-h) - 6px);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+      transition: left .25s var(--b-ease), width .15s var(--b-ease);
+    }
+
+    & .toggle-outside {
+      transition: background-color .25s var(--b-ease);
+    }
+
+    /* Pressed: the knob stretches a little, as on iOS */
+    &:active .toggle-inside {
+      width: calc(var(--bee-sw-h) - 2px);
+    }
+
+    &:active input ~ input:checked ~ .toggle-outside .toggle-inside {
+      left: calc(var(--bee-sw-w) - var(--bee-sw-h) - 1px);
+    }
+
+    & input ~ input:checked ~ .toggle-outside {
+      background: var(--b-blue);
+    }
+
+    & input ~ input:checked ~ .toggle-outside .toggle-inside {
+      left: calc(var(--bee-sw-w) - var(--bee-sw-h) + 3px);
+    }
+
+    /* Joomla rings the toggle on any focus (also a mouse click): only for the keyboard here. */
+    & input:focus ~ .toggle-outside {
+      box-shadow: none;
+    }
+
+    & input:focus-visible ~ .toggle-outside {
+      box-shadow: var(--b-focus);
+    }
+
+    &.disabled {
+      opacity: .55;
+    }
+  }
+
+  /* Subform table (layout per page) */
+  & .subform-repeatable-wrapper table {
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+    overflow: hidden;
+
+    & th {
+      background: var(--b-soft);
+      font-weight: 500;
+      color: var(--b-muted);
+      font-size: .8125rem;
+    }
+  }
+
+  /* Wide subform (BeeSubformField): the table fills the width, its selects fill their cells. */
+  & .bee-subform {
+    /* The border is on the wrapper: a collapsed table cannot round its corners. */
+    & .table-responsive {
+      overflow: hidden;
+      border: 1px solid var(--b-line-strong);
+      border-radius: var(--b-radius);
+    }
+
+    & table {
+      width: 100%;
+      margin: 0;
+      table-layout: fixed;
+      border: 0;
+      border-radius: 0;
+    }
+
+    /* Joomla's rows carry their own top / bottom border: only the cell lines are kept. */
+    & tr { border: 0; }
+    & th, & td { border-width: 0 0 1px; border-color: var(--b-line); }
+    & tbody tr:last-child > * { border-bottom: 0; }
+    & th + th, & td + td, & th + td { border-left: 1px solid var(--b-line); }
+
+    /* Add / remove: two equal square buttons side by side. */
+    & .btn-group {
+      display: inline-flex;
+      gap: .375rem;
+    }
+
+    & .btn.group-add,
+    & .btn.group-remove {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      margin: 0 !important;
+      padding: 0;
+      border: 1px solid var(--b-line-strong) !important;
+      border-radius: var(--b-radius-sm) !important;
+      background: var(--b-bg);
+      color: var(--b-ink);
+      font-size: .75rem;
+      line-height: 1;
+
+      &:hover, &:focus-visible { border-color: var(--b-ink) !important; background: var(--b-soft); color: var(--b-ink); }
+    }
+
+    & .btn.group-remove:hover,
+    & .btn.group-remove:focus-visible { border-color: #c4311f !important; color: #c4311f; }
+
+    & th, & td {
+      padding: .625rem .75rem;
+      vertical-align: middle;
+    }
+
+    /* Joomla sets the column widths inline (30% / 8%): the buttons column gets a fixed width instead. */
+    & thead tr > :not(:last-child) { width: auto !important; }
+    & thead tr > :last-child,
+    & tbody tr > :last-child { width: 7rem !important; text-align: center; white-space: nowrap; }
+
+  }
+
+  /* Cells of the wide subform: no field padding, selects as wide as their cell. */
+  & .options-form .bee-subform td .control-group {
+    display: block;
+    margin: 0;
+    padding: 0;
+
+    & > .control-label { display: none; }
+    & > .controls select,
+    & > .controls .form-select { width: 100%; max-width: none; }
+  }
+
+  & .subform-repeatable-wrapper .btn-success,
+  & .subform-repeatable-wrapper .btn-danger {
+    border-radius: var(--b-radius-sm);
+  }
+
+  & .subform-repeatable-wrapper .btn-success {
+    background: var(--b-ink);
+    border-color: var(--b-ink);
+    color: var(--b-bg);
+  }
+
+  & .subform-repeatable-wrapper .btn-danger {
+    background: transparent;
+    border-color: var(--b-line-strong);
+    color: var(--b-ink);
+  }
+
+  /* CodeMirror / editor */
+  & .options-form .control-group:has(.cm-editor, .js-editor-none, joomla-editor-codemirror) {
+    grid-template-columns: 1fr;
+  }
+
+  & joomla-editor-codemirror .cm-editor {
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+    overflow: hidden;
+  }
+
+  /* ------------------------------------------------------------ Wide fields (web components) */
+  & .bee-wide-field {
+    padding: var(--b-section-gap) 1.5rem 1.5rem;
+    border-bottom: 0;
+  }
+
+  /* Same section title as the note headings */
+  & .bee-field-title {
+    margin: 0;
+    padding: 0 0 .25rem;
+    border-bottom: 1px solid var(--b-line);
+    color: var(--b-ink);
+    font: var(--b-title-font);
+    letter-spacing: -.005em;
+  }
+
+  & .bee-field-desc {
+    margin: .5rem 0 1.25rem;
+    color: var(--b-section-desc-color);
+    font: var(--b-section-desc-font);
+  }
+
+  & .bee-field-title + :not(.bee-field-desc) { margin-top: 1.25rem; }
+
+  /* Wide screens: the description goes under the label (left column), the control stays on the right.
+     .controls is flattened (display: contents) so its description can take the second row of column 1. */
+  @media (min-width: 992px) {
+    & .options-form .control-group:has(> .controls > [id$="-desc"]):not(.bee-col .control-group, .bee-subform .control-group, .bee-details .control-group, :has(.cm-editor, .js-editor-none, joomla-editor-codemirror)) {
+      grid-template-rows: auto auto 1fr;
+
+      & > .control-label { grid-column: 1; grid-row: 1; }
+      & > .controls { display: contents; }
+      & > .controls > * { grid-column: 2; min-width: 0; }
+      & > .controls > :first-child { grid-row: 1 / span 3; }
+      & > .controls > [id$="-desc"] { grid-column: 1; grid-row: 2; }
+      & > .controls > [id$="-desc"] .form-text { margin-top: 0; }
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    & .bee-details > .row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    & .bee-col {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--b-line);
+    }
+
+    & .options-form .control-group {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Phones: Joomla switches to its accordion, the shell steps aside */
+  & .bee-shell:has(> joomla-tab[view="accordion"]) {
+    & > .bee-side,
+    & .bee-subtabs {
+      display: none;
+    }
+  }
+
+  &:has(joomla-tab[view="accordion"]) .container-main,
+  &.bee-has-rail:has(joomla-tab[view="accordion"]) #header {
+    padding-inline-start: 0;
+  }
+}
+
+/* ==================================================================== Shared UI bits */
+
+.bee-card {
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-radius);
+  background: var(--b-bg);
+}
+
+.bee-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: var(--b-btn-h, 2.25rem);
+  padding: .375rem var(--b-btn-px, .875rem);
+  border: 1px solid var(--b-line-strong);
+  border-radius: var(--b-radius-sm);
+  background: var(--b-bg);
+  color: var(--b-ink);
+  font: var(--b-btn-font, 500 .875rem/1.2 var(--b-font));
+  cursor: pointer;
+
+  &:hover {
+    background: var(--b-hover);
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: var(--b-focus);
+  }
+
+  &.is-primary {
+    background: var(--b-ink);
+    border-color: var(--b-ink);
+    color: var(--b-bg);
+  }
+}
+
+/* Backup & Restore tab (Field\BeeBackupField): export, import, reset. */
+.bee-backup {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  padding-top: 1rem;
+}
+
+.bee-backup-block {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-radius);
+  background: var(--b-bg);
+
+  & .bee-btn { white-space: nowrap; }
+
+  /* Reset: a normal button that turns red under the pointer / keyboard focus, as a delete button */
+  & .bee-btn.is-destructive {
+    transition: background-color .15s, border-color .15s, color .15s;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--b-danger);
+      background: var(--b-danger);
+      color: #fff;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    & .bee-btn { grid-column: 1 / -1; justify-self: start; }
+  }
+}
+
+.bee-backup-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--b-radius-sm);
+  background: var(--b-soft);
+  color: var(--b-ink);
+  font-size: 1.125rem;
+}
+
+.bee-backup-title {
+  margin: 0 0 .25rem;
+  color: var(--b-ink);
+  font: 600 1rem/1.4 var(--b-font);
+}
+
+.bee-backup-desc {
+  margin: 0;
+  color: var(--b-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+
+  & strong { color: var(--b-ink); }
+}
+
+.bee-backup-status {
+  min-height: 1.25rem;
+  margin: 0;
+  color: var(--b-muted);
+  font-size: .8125rem;
+
+  &.is-error { color: var(--b-danger); }
+}
+
+.bee-segment {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  background: var(--b-soft);
+
+  & button {
+    padding: .375rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--b-muted);
+    font: 600 .8125rem/1.2 var(--b-font);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      background: var(--b-bg);
+      color: var(--b-ink);
+      box-shadow: 0 0 0 1px var(--b-line);
+    }
+  }
+}
+
+.bee-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .125rem .5rem;
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  background: var(--b-soft);
+  color: var(--b-muted);
+  font: 500 .75rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  &.is-component {
+    border-color: var(--b-ink);
+    color: var(--b-ink);
+  }
+
+  /* A file of the template that has a copy in its custom folder. */
+  &.is-custom {
+    border-color: color-mix(in srgb, var(--b-accent) 70%, var(--b-ink));
+    background: color-mix(in srgb, var(--b-accent) 22%, var(--b-bg));
+    color: var(--b-ink);
+    font-family: var(--b-font);
+  }
+
+  /* Opens the file in the file dialog (wireframe). */
+  &.is-link {
+    gap: .375rem;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { border-color: var(--b-ink); color: var(--b-ink); }
+    & i { font-size: .6875rem; }
+  }
+}
+
+/* Same small chevron as the Joomla selects (native arrow off) */
+select.bee-select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 1.875rem;
+  background-image: var(--b-select-arrow);
+  background-size: 1rem 1rem;
+  background-position: right .625rem center;
+  background-repeat: no-repeat;
+
+  [dir="rtl"] & { background-position: left .625rem center; }
+}
+
+.bee-select,
+.bee-input {
+  min-height: 2.25rem;
+  padding: .25rem .625rem;
+  border: 1px solid var(--b-line-strong);
+  border-radius: var(--b-radius-sm);
+  background: var(--b-bg);
+  color: var(--b-ink);
+  font: .875rem/1.4 var(--b-font);
+
+  &:focus {
+    outline: 0;
+    border-color: var(--b-ink);
+    box-shadow: var(--b-focus);
+  }
+}
+
+.bee-label {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--b-muted);
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+/* ==================================================================== Color popup (color-picker.js), in <body> */
+.bee-picker {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: 300px;
+  margin: 0;
+  padding: .875rem;
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-radius);
+  background: var(--b-bg);
+  color: var(--b-ink);
+  font-family: var(--b-font);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+
+  & .bee-picker-area {
+    position: relative;
+    height: 150px;
+    border-radius: var(--b-radius-sm);
+    background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), var(--hue);
+    cursor: crosshair;
+    touch-action: none;
+
+    & i {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 20px;
+      height: 20px;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      background: var(--color);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 4px rgba(0, 0, 0, .25);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    &:focus-visible { outline: 2px solid var(--b-blue); outline-offset: 2px; }
+  }
+
+  & .bee-picker-hue {
+    appearance: none;
+    direction: ltr;
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin: 1.125rem 0;
+    border-radius: 5px;
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      background: var(--hue);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 4px rgba(0, 0, 0, .25);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: 20px;
+      height: 20px;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      background: var(--hue);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 4px rgba(0, 0, 0, .25);
+    }
+
+    &:focus-visible { outline: 2px solid var(--b-blue); outline-offset: 3px; }
+  }
+
+  & .bee-picker-row {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+  }
+
+  & .bee-picker-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 2.25rem;
+    margin-inline-end: .25rem;
+    padding: 0 .375rem 0 .625rem;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+
+    &:focus-within { border-color: var(--b-blue); }
+    &:has([aria-invalid]) { border-color: var(--b-danger); }
+
+    & input {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--b-ink);
+      font: 500 .875rem/1.4 var(--b-font);
+    }
+
+    & i {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--color);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+    }
+  }
+
+  & .bee-picker-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--b-ink);
+    font-size: .875rem;
+    cursor: pointer;
+
+    &:hover { background: var(--b-hover); }
+    &:focus-visible { outline: 2px solid var(--b-blue); }
+  }
+}
+
+/* ==================================================================== <bee-colors> */
+
+bee-colors {
+  display: block;
+
+  & .bee-colors-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+
+  & .bee-colors-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  /* Color sections: no frame, a line under each one. */
+  & .bee-colors-group {
+    padding: 0 0 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--b-line);
+    border-radius: 0;
+    background: none;
+
+    & + .bee-colors-group {
+      margin-top: 1.25rem;
+    }
+
+    /* A group of the section: sub title, its description right under it */
+    & .bee-subtitle {
+      margin: 0 0 .75rem;
+      color: var(--b-ink);
+      font: var(--b-subtitle-font);
+    }
+
+    & .bee-subtitle + .bee-field-desc {
+      margin: -.5rem 0 .75rem;
+    }
+  }
+
+  /* Color roles: a section of its own after the palette groups (its title brings the line) */
+  & .bee-colors-group:has(+ .bee-colors-roles) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  & .bee-colors-roles {
+    margin-top: var(--b-section-gap);
+
+    & .bee-field-title + .bee-field-desc {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  & .bee-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: .5rem;
+  }
+
+  & .bee-swatch {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    /* padding: .25rem; */
+    /* border: 1px solid var(--b-line); */
+    /* border-radius: var(--b-radius-sm); */
+    background: var(--b-bg);
+
+    &:hover {
+      border-color: var(--b-line-strong);
+    }
+
+    & .bee-swatch-color {
+      border: 0;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+      flex: none;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 6px;
+      cursor: pointer;
+
+      &:focus-visible { outline: 2px solid var(--b-blue); outline-offset: 2px; }
+    }
+
+    & .bee-swatch-meta {
+      min-width: 0;
+    }
+
+    & .bee-swatch-name {
+      display: block;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--b-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      line-height: 1;
+      text-overflow: ellipsis;
+    }
+
+    /* Hover: the CSS variable of the color. */
+    position: relative;
+
+    &::after {
+      content: attr(data-var);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      inset-inline-start: 0;
+      z-index: 5;
+      padding: .25rem .5rem;
+      border-radius: 6px;
+      background: var(--b-ink);
+      color: var(--b-bg);
+      font: 500 .75rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity .12s, transform .12s;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      transform: none;
+      transition-delay: .25s;
+    }
+
+    /* Custom colors: the name is editable. */
+    & .bee-swatch-meta:has(.bee-swatch-rename) {
+      flex: 1;
+    }
+
+    & .bee-swatch-renamebox {
+      display: flex;
+      align-items: center;
+      gap: .125rem;
+    }
+
+    /* Rename: a faint pen at rest; on hover the pen darkens and a dotted line shows under the name (text cursor);
+       while typing the line is solid. */
+    & .bee-swatch-edit {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.375rem;
+      height: 1.375rem;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--b-muted);
+      font-size: .6875rem;
+      opacity: .45;
+      cursor: pointer;
+      transition: opacity .2s var(--b-ease), color .2s var(--b-ease);
+    }
+
+    & .bee-swatch-renamebox:hover .bee-swatch-edit,
+    & .bee-swatch-renamebox:focus-within .bee-swatch-edit,
+    & .bee-swatch-edit:focus-visible {
+      opacity: 1;
+      color: var(--b-ink);
+    }
+
+    & .bee-swatch-rename {
+      flex: 1;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin: 0 0 1px;
+      padding: 0 0 1px;
+      border: 0;
+      border-bottom: 1px dotted transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--b-ink);
+      font: 500 .8125rem/1.4 inherit;
+      font-family: inherit;
+      cursor: text;
+      transition: border-color .2s var(--b-ease);
+
+      &::placeholder { color: var(--b-ink); opacity: 1; }
+
+      &:focus {
+        outline: 0;
+        border-bottom-style: solid;
+        border-bottom-color: var(--b-ink);
+      }
+    }
+
+    & .bee-swatch-renamebox:hover .bee-swatch-rename:not(:focus) {
+      border-bottom-color: var(--b-muted);
+    }
+
+    & .bee-swatch-hex {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--b-muted);
+      font: .75rem ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      &:focus {
+        outline: 0;
+        color: var(--b-ink);
+      }
+    }
+  }
+
+  & .bee-palettes {
+    border-bottom: 1px solid var(--b-line);
+    margin-bottom: 1rem;
+  }
+
+  & .bee-palettes-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .75rem;
+  }
+
+  & .bee-palette-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .75rem .4rem .45rem;
+    border: 1px solid var(--b-line);
+    border-radius: 999px;
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover { border-color: var(--b-line-strong); }
+
+    &[aria-selected="true"] {
+      border-color: var(--b-ink);
+      box-shadow: inset 0 0 0 1px var(--b-ink);
+    }
+
+    & small {
+      padding: .05rem .4rem;
+      border-radius: 999px;
+      background: var(--b-accent);
+      color: #1e1919;
+      font-size: .6875rem;
+      font-weight: 600;
+    }
+  }
+
+  & .bee-palette-tab-dots {
+    display: inline-flex;
+
+    & i {
+      width: 1rem;
+      height: 1rem;
+      border: 1px solid rgb(0 0 0 / .12);
+      border-radius: 50%;
+
+      & + i { margin-inline-start: -.3rem; }
+    }
+  }
+
+  & .bee-palette-add { border-style: dashed; }
+
+  & .bee-palette-new {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+    margin-bottom: .75rem;
+    padding: 1rem 1.25rem;
+
+    & label { display: flex; flex-direction: column; gap: .25rem; }
+    & .bee-color-add-error { flex-basis: 100%; }
+  }
+
+  & .bee-palette-new-actions { display: flex; gap: .5rem; }
+
+  & .bee-colors-bar {
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+  }
+
+  & .bee-palette-meta {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    min-width: 0;
+  }
+
+  & .bee-palette-meta-name {
+    max-width: 14rem;
+    font-weight: 600;
+  }
+
+  & .bee-palette-meta-info {
+    font-size: .8125rem;
+    color: var(--b-muted);
+
+    & code { font-size: .75rem; }
+  }
+
+  & .bee-palette-site {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .8125rem;
+    font-weight: 500;
+  }
+
+  & .bee-btn.is-danger {
+    color: #c4311f;
+
+    &:hover { border-color: #c4311f; }
+  }
+
+  & .bee-color-add-error {
+    margin: .5rem 0 0;
+    font-size: .8125rem;
+    color: #c4311f;
+  }
+
+  /* Each group of roles (Page, Element, Main menu) in a dashed frame */
+  & .bee-roles-group {
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px dashed color-mix(in srgb, var(--b-muted) 55%, transparent);
+    border-radius: var(--b-radius-sm);
+  }
+
+  & .bee-roles-group + .bee-roles-group {
+    margin-top: 1rem;
+  }
+
+  /* A part of a group (Main menu > Dropdown): same frame, a line above it */
+  & .bee-roles-part {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--b-line);
+  }
+
+  & .bee-roles-title {
+    margin: 0 0 .5rem;
+    color: var(--b-ink);
+    font: var(--b-subtitle-font);
+  }
+
+  & .bee-roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: .75rem 1rem;
+  }
+
+  /* Role: color dot + name on top, the color dropdown below. */
+  & .bee-role {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;   /* a label on two lines: the select stays in line with its neighbours */
+    gap: .375rem;
+
+    & span {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .8125rem;
+      font-weight: 500;
+      color: var(--b-ink);
+    }
+
+    & i {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+    }
+
+    /* "Default": no color of its own, a dashed ring */
+    & i.is-default {
+      background: none;
+      box-shadow: none;
+      border: 1px dashed var(--b-muted);
+    }
+
+    & select {
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  & .bee-preview {
+    position: sticky;
+    top: 1rem;
+    overflow: hidden;
+
+    & .bee-preview-label {
+      padding: .625rem 1rem;
+      border-bottom: 1px solid var(--b-line);
+      color: var(--b-muted);
+      font-size: .75rem;
+      font-weight: 400;
+    }
+
+    & .bee-preview-page {
+      background: var(--p-body-bg);
+      color: var(--p-body-color);
+      font-size: .875rem;
+    }
+
+    /* Main menu roles: not set => the header text */
+    & .bee-preview-menu {
+      color: var(--p-menu-color, inherit);
+
+      & b {
+        color: var(--p-menu-active-color, var(--p-menu-color, inherit));
+        font-weight: 600;
+      }
+    }
+
+    & .bee-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .75rem 1rem;
+      background: var(--p-header-bg);
+      color: var(--p-header-color);
+      border-bottom: 1px solid var(--p-border-color);
+      font-weight: 600;
+
+      & small {
+        font-weight: 500;
+        opacity: .8;
+      }
+    }
+
+    & .bee-preview-body {
+      padding: 1rem;
+
+      & h5 {
+        margin: 0 0 .25rem;
+        color: var(--p-heading-color);
+        font-size: 1.125rem;
+        font-weight: 600;
+      }
+
+      & p {
+        margin: 0 0 .75rem;
+      }
+
+      & .muted {
+        color: var(--p-muted-color);
+        font-size: .8125rem;
+      }
+
+      & a {
+        color: var(--p-link-color);
+        text-decoration: underline;
+      }
+
+      & .btn {
+        display: inline-block;
+        padding: .5rem .875rem;
+        border-radius: 8px;
+        background: var(--p-btn-bg);
+        color: var(--p-btn-color);
+        font-weight: 500;
+      }
+    }
+
+    & .bee-preview-footer {
+      padding: .625rem 1rem;
+      background: var(--p-footer-bg);
+      color: var(--p-footer-color);
+      border-top: 1px solid var(--p-border-color);
+      font-size: .75rem;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    & .bee-colors-grid {
+      grid-template-columns: 1fr;
+    }
+
+    & .bee-preview {
+      position: static;
+    }
+  }
+}
+
+/* ==================================================================== <bee-font> */
+
+bee-font {
+  position: relative;
+  display: block;
+  max-width: 560px;
+
+  /* Font weight the selected font does not have (weights.js) */
+  & #content .form-select.bee-is-missing {
+    border-color: var(--b-danger);
+  }
+
+  /* System Font / Inherit | Google Font switch */
+  & .bee-font-modes {
+    display: inline-flex;
+    gap: .25rem;
+    margin-bottom: .75rem;
+    padding: .25rem;
+    border-radius: 999px;
+    background: var(--b-soft);
+  }
+
+  & .bee-font-mode {
+    padding: .375rem .875rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--b-muted);
+    font: 500 .8125rem/1.3 var(--b-font);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--b-ink);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: var(--b-focus);
+    }
+
+    &.is-active {
+      background: var(--b-ink);
+      color: var(--b-bg);
+      box-shadow: none;
+    }
+  }
+
+  & .bee-font-hint {
+    margin: 0;
+    color: var(--b-muted);
+    font-size: .75rem;
+  }
+
+  & .bee-font-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .625rem .875rem;
+  }
+
+  & .bee-font-name {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  & .bee-font-meta {
+    color: var(--b-muted);
+    font-size: .75rem;
+  }
+
+  & .bee-font-panel {
+    margin-top: .5rem;
+    padding: .75rem;
+  }
+
+  & .bee-font-results {
+    max-height: 240px;
+    overflow: auto;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    & button {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: .5rem .625rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--b-ink);
+      text-align: left;
+      font: .875rem var(--b-font);
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        outline: 0;
+        background: var(--b-hover);
+      }
+
+      & small {
+        color: var(--b-muted);
+      }
+    }
+  }
+
+  & .bee-font-weights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin-top: .75rem;
+
+    & label {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      padding: .25rem .625rem;
+      border: 1px solid var(--b-line-strong);
+      border-radius: 999px;
+      font-size: .75rem;
+      cursor: pointer;
+    }
+
+    & label:has(input:checked) {
+      background: var(--b-ink);
+      border-color: var(--b-ink);
+      color: var(--b-bg);
+    }
+
+    & input {
+      position: absolute;
+      opacity: 0;
+    }
+  }
+
+  & .bee-font-preview {
+    margin-top: .75rem;
+    padding: .75rem;
+    border: 1px dashed var(--b-line);
+    border-radius: var(--b-radius-sm);
+    font-size: 1.25rem;
+  }
+}
+
+/* ==================================================================== <bee-sections> */
+
+bee-sections {
+  display: block;
+
+  & .bee-sections-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .75rem;
+    color: var(--b-muted);
+    font-size: .875rem;
+
+    & strong {
+      color: var(--b-ink);
+    }
+  }
+
+  /* Wireframe of the layout: sections stacked like the page, positions framed inside. */
+  & .bee-wireframe {
+    display: grid;
+    gap: .5rem;
+    padding: .75rem;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius);
+    background: var(--b-softer);
+  }
+
+  /* The sections of one file (a block, or the layout file), framed together with one Edit button. */
+  & .bee-file-group {
+    border: 1.5px solid var(--b-line-strong);
+    border-radius: var(--b-radius);
+    background: var(--b-soft);
+
+    &.is-layout { border-style: dashed; }
+  }
+
+  & .bee-file-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem .625rem;
+    padding: .5rem .5rem .5rem .75rem;
+    color: var(--b-muted);
+    font-size: .75rem;
+
+    & > i { font-size: .8125rem; }
+
+    & code {
+      padding: 0;
+      background: none;
+      color: var(--b-ink);
+      font: 600 .75rem ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  }
+
+  & .bee-file-group-edit {
+    margin-inline-start: auto;
+    min-height: 1.875rem;
+    padding: .125rem .625rem;
+    font-size: .75rem;
+  }
+
+  & .bee-file-group-body {
+    display: grid;
+    gap: .5rem;
+    padding: 0 .5rem .5rem;
+  }
+
+  & .bee-frame {
+    border: 1px solid var(--b-line-strong);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+    transition: border-color .3s var(--b-ease);
+
+    /* The section under the pointer (or with its gear focused): a 1px blue border, as its gear, faded in. */
+    &:not(.is-custom):hover,
+    &:has(.bee-frame-gear:focus-visible) {
+      border-color: var(--b-blue);
+    }
+
+    &:not(.is-custom):hover .bee-frame-gear { color: var(--b-blue); }
+
+    &.is-off { opacity: .55; }
+    &.is-custom { border-style: dashed; }
+    &.is-missing { border-color: #c4311f; }
+  }
+
+  & .bee-frame-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .625rem;
+    padding: .5rem .75rem 0;
+
+    & h4 {
+      margin: 0;
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--b-ink);
+    }
+
+    & code {
+      color: var(--b-muted);
+      background: none;
+      font-size: .75rem;
+    }
+
+    & .bee-chip { align-self: center; }
+  }
+
+  /* Gear of a section: opens its settings (sections.js). Blue when the section has settings. */
+  & .bee-frame-gear {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -.25rem -.375rem 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--b-muted);
+    font-size: .875rem;
+    align-self: center;
+    cursor: pointer;
+    transition: color .3s var(--b-ease), background-color .15s, transform .3s var(--b-ease);
+
+    &:hover, &:focus-visible { color: var(--b-ink); background: var(--b-bg-soft, rgba(0, 0, 0, .05)); }
+    &:hover i { transform: rotate(60deg); }
+    & i { transition: transform .3s var(--b-ease); }
+    &.is-set { color: var(--b-blue); }
+  }
+
+  /* Position map: Bootstrap rows / columns (classes from bee.json), one block per position. */
+  & .bee-map {
+    display: grid;
+    gap: .5rem;
+    padding: .5rem .75rem .75rem;
+
+    & > .row { margin: 0; --bs-gutter-x: .5rem; --bs-gutter-y: .5rem; }
+    & > .row > * { padding-inline: calc(var(--bs-gutter-x) * .5); }
+  }
+
+  & .bee-map-col {
+    display: grid;
+    gap: .5rem;
+    height: 100%;
+  }
+
+  & .bee-pos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border: 1px dashed var(--b-line-strong);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+    color: var(--b-ink);
+    font: 500 .8125rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-align: center;
+    word-break: break-word;
+
+    &.is-component {
+      min-height: 5rem;
+      border-style: solid;
+      border-color: var(--b-ink);
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    &.is-builtin {
+      border-style: solid;
+      border-color: var(--b-line);
+      background: transparent;
+      color: var(--b-muted);
+      font-family: inherit;
+    }
+  }
+
+
+}
+
+/* ==================================================================== Layout file dialog */
+
+.bee-layout-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+
+  & select { flex: 1 1 16rem; max-width: 24rem; }
+  & .bee-btn i { font-size: .8125rem; }
+}
+
+.bee-dialog {
+  width: calc(100vw - 2rem);
+  max-width: 1240px;
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--b-bg, #fff);
+  color: var(--b-ink, #1e1919);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
+  font-family: Inter, system-ui, sans-serif;
+
+  &::backdrop { background: rgba(20, 18, 16, .45); }
+  &.is-busy .bee-dialog-editor { opacity: .6; pointer-events: none; }
+
+  & .bee-dialog-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--b-line, #ddd);
+
+    & h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+  }
+
+  & .bee-dialog-close {
+    margin-inline-start: auto;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--b-muted, #736c64);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover { background: var(--b-soft, #f2f0ed); color: var(--b-ink, #1e1919); }
+  }
+
+  & .bee-dialog-body {
+    display: grid;
+    gap: .75rem;
+    padding: 1rem 1.25rem;
+    overflow: auto;
+  }
+
+  & .bee-dialog-bar {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+
+    & [hidden] { display: none; }
+  }
+
+  & .bee-dialog-file { flex: 0 1 28rem; min-width: 0; }
+
+  & .bee-dialog-name {
+    display: grid;
+    gap: .25rem;
+
+    &[hidden] { display: none; }
+    & small { color: var(--b-muted, #736c64); font-size: .75rem; }
+  }
+
+  & .bee-dialog-name-field {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    font: .8125rem ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    & .bee-input { flex: 0 1 20rem; font: inherit; }
+    & code { color: var(--b-muted, #736c64); }
+  }
+
+  & .bee-dialog-spacer { flex: 1; }
+
+  & .bee-btn.is-danger {
+    color: #c4311f;
+
+    &:hover { border-color: #c4311f; }
+    &[hidden] { display: none; }
+  }
+
+  & .bee-dialog-path {
+    color: var(--b-muted, #736c64);
+    font-size: .75rem;
+
+    & code { font: .75rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--b-ink, #1e1919); }
+  }
+
+  & .bee-dialog-editor {
+    border: 1px solid var(--b-line, #ddd);
+    border-radius: 8px;
+    overflow: hidden;
+
+    & .cm-editor { max-height: 52vh; }
+  }
+
+  & .bee-dialog-error {
+    margin: 0;
+    padding: .625rem .75rem;
+    border-radius: 8px;
+    background: color-mix(in srgb, #c4311f 10%, transparent);
+    color: #c4311f;
+    font-size: .8125rem;
+
+    &[hidden] { display: none; }
+  }
+
+  & .bee-dialog-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    padding: .875rem 1.25rem;
+    border-top: 1px solid var(--b-line, #ddd);
+  }
+}
+
+/* ==================================================================== <bee-megamenu> */
+
+bee-megamenu {
+  display: block;
+
+  & .bee-mega-ui { display: grid; gap: 1rem; }
+
+  & .bee-mega-empty,
+  & .bee-mega-off { margin: 0; color: var(--b-muted); }
+
+  & .bee-mega-menus { display: flex; align-items: center; gap: .75rem; }
+  & .bee-mega-menus .bee-label { margin: 0; }
+
+  & .bee-mega-pills {
+    background: var(--b-soft);
+    border-radius: .375rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: .25rem;
+  }
+
+  & .bee-mega-pill {
+    background: var(--b-bg);
+    border-radius: .375rem;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: .125rem;
+    padding: .5rem .75rem;
+    color: var(--b-ink);
+    font: 500 1rem/1.2 var(--b-font);
+    cursor: pointer;
+
+    &:hover {
+      border: 1px solid var(--b-line-strong);
+    }
+
+    &[aria-pressed="true"] {
+      border: 1px solid var(--b-ink);
+    }
+
+    /* "Mega": a small superscript after the title */
+    & sup {
+      background: var(--b-accent);
+      border-radius: 3px;
+      color: var(--b-bg);
+      position: static;
+      font-size: 8px;
+      padding: 2px 4px;
+      align-self: flex-start;
+      margin-top: -.25rem;
+      line-height: 1;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    &[aria-pressed="true"] sup {
+    }
+  }
+
+  & .bee-mega-panel { display: grid; gap: 1rem; padding: 1rem 1.25rem 1.25rem; }
+
+  & .bee-mega-item-title { margin: 0; font-size: 1rem; font-weight: 600; }
+
+  & .bee-mega-switch {
+    cursor: pointer;
+
+    & input { position: absolute; opacity: 0; pointer-events: none; }
+  }
+
+  & .bee-mega-switch-row { display: inline-flex; align-items: center; min-height: 2.25rem; }
+
+  & .bee-mega-options .is-disabled { opacity: .45; cursor: not-allowed; }
+
+  & .bee-mega-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    color: var(--b-muted);
+  }
+
+  & .bee-mega-switch-track {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: var(--b-line-strong);
+    transition: background-color .15s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      inset-inline-start: 2px;
+      width: calc(1.25rem - 4px);
+      height: calc(1.25rem - 4px);
+      border-radius: 50%;
+      background: #fff;
+      transition: translate .15s;
+    }
+  }
+
+  & .bee-mega-switch input:checked + .bee-mega-switch-track { background: var(--b-blue); }
+  & .bee-mega-switch input:checked + .bee-mega-switch-track::after { translate: 1rem 0; }
+  & .bee-mega-switch input:focus-visible + .bee-mega-switch-track { box-shadow: var(--b-focus); }
+  [dir="rtl"] & .bee-mega-switch input:checked + .bee-mega-switch-track::after { translate: -1rem 0; }
+
+  & .bee-mega-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.5rem;
+
+    & label { display: grid; margin: 0; }
+  }
+
+  & .bee-mega-size { width: 8rem; }
+  & .bee-mega-grow { flex: 0 1 14rem; }
+
+  & .bee-mega-quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+
+    & .bee-label { margin: 0 .25rem 0 0; }
+    & .bee-btn { min-height: 2rem; padding-block: .25rem; }
+  }
+
+  & .bee-mega-rows { display: grid; gap: .75rem; }
+
+  & .bee-mega-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+    padding: .75rem;
+    border: 1px dashed var(--b-line-strong);
+    border-radius: var(--b-radius);
+    background: var(--b-softer);
+  }
+
+  & .bee-mega-row-cols { display: flex; flex-wrap: wrap; gap: .75rem; min-width: 0; }
+
+  & .bee-mega-row-tools {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+  }
+
+  & .bee-mega-col {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: .5rem;
+    min-width: 12rem;
+    padding: .625rem;
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-bg);
+  }
+
+  & .bee-mega-col-head { display: flex; gap: .375rem; }
+  & .bee-mega-col-head .bee-input { flex: 1; min-width: 0; font-weight: 600; }
+  & .bee-mega-col-head .bee-select { flex: none; width: 5.25rem; }
+
+  & .bee-mega-col-cells { display: grid; align-content: start; gap: .5rem; }
+
+  & .bee-mega-col-empty { margin: 0; padding: .75rem; border-radius: var(--b-radius-sm); background: var(--b-soft); color: var(--b-muted); font-size: .8125rem; text-align: center; }
+
+  & .bee-mega-col-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; }
+  & .bee-mega-col-foot .bee-select { flex: 1 1 8rem; }
+  & .bee-mega-col-class { flex: 1 1 6rem; min-width: 0; font-size: .8125rem; }
+  & .bee-mega-col-tools { display: inline-flex; gap: .125rem; margin-inline-start: auto; }
+
+  & .bee-mega-cell {
+    border: 1px solid var(--b-line);
+    border-radius: var(--b-radius-sm);
+    background: var(--b-softer);
+  }
+
+  & .bee-mega-cell-head {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .25rem .25rem .25rem .5rem;
+    border-bottom: 1px solid var(--b-line);
+    font-size: .8125rem;
+    font-weight: 600;
+
+    & > i { color: var(--b-muted); }
+  }
+
+  & .bee-mega-cell-tools { display: inline-flex; gap: .125rem; margin-inline-start: auto; }
+
+  & .bee-mega-cell-body { display: grid; gap: .375rem; padding: .5rem; }
+  & .bee-mega-cell-body .bee-select { width: 100%; }
+
+  & .bee-mega-cell-note,
+  & .bee-mega-cell-list { margin: 0; color: var(--b-muted); font-size: .75rem; }
+  & .bee-mega-cell-list { color: var(--b-ink); }
+
+  & .bee-mega-picks { display: grid; gap: .125rem; max-height: 14rem; overflow: auto; }
+
+  & .bee-mega-pick {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    margin: 0;
+    padding: .125rem .25rem .125rem calc(.25rem + var(--depth, 0) * 1rem);
+    border-radius: 6px;
+    font-size: .8125rem;
+    cursor: pointer;
+
+    &:hover { background: var(--b-hover); }
+    & input { margin: 0; }
+
+    & small {
+      margin-inline-start: auto;
+      padding: 0 .375rem;
+      border-radius: 999px;
+      background: var(--b-soft);
+      color: var(--b-muted);
+      font-size: .6875rem;
+    }
+  }
+
+  & .bee-mega-tool {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: none;
+    color: var(--b-muted);
+    font-size: .8125rem;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { border-color: var(--b-line); background: var(--b-bg); color: var(--b-ink); }
+    &:focus-visible { outline: 0; box-shadow: var(--b-focus); }
+    &:disabled { opacity: .35; cursor: default; }
+    &[data-act$="-del"]:hover:not(:disabled) { color: var(--b-danger); }
+  }
+
+  & .bee-mega-add-row { justify-self: start; }
+
+  & .bee-mega-warn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem;
+    margin: 0;
+    padding: .5rem .75rem;
+    border-radius: var(--b-radius-sm);
+    background: color-mix(in srgb, var(--b-accent) 18%, var(--b-bg));
+    font-size: .8125rem;
+  }
+
+  & .bee-mega-note { margin: 0; }
+}
+
+/* ==================================================================== <bee-addons> (Advanced Settings > Add-ons)
+   A settings list: header row (name, status, Add new), one row per add-on (name + files, On/Off switch, Edit link).
+   Edit / Add new open .bee-addons-dialog. */
+
+bee-addons {
+  display: block;
+}
+
+.bee-addons {
+  border-top: 1px solid var(--b-line);
+
+  & .bee-addons-head,
+  & .bee-addons-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem 8rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--b-line);
+  }
+
+  & .bee-addons-head {
+    padding-block: .75rem;
+    color: var(--b-muted);
+    font: 500 .8125rem/1.4 var(--b-font);
+
+    & .bee-btn {
+      justify-self: end;
+      white-space: nowrap;
+    }
+  }
+
+  & .bee-addons-name {
+    display: grid;
+    gap: .25rem;
+    min-width: 0;
+
+    & strong {
+      color: var(--b-ink);
+      font: 500 .9375rem/1.4 var(--b-font);
+    }
+
+    & small {
+      overflow: hidden;
+      color: var(--b-muted);
+      font: 400 .8125rem/1.5 var(--b-font);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  & .bee-addons-row.is-off .bee-addons-name strong {
+    color: var(--b-muted);
+  }
+
+  & .bee-addons-status {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    color: var(--b-ink);
+    font: 400 .875rem/24px var(--b-font);
+
+    /* State label as wide as the switcher's (2.75rem) */
+    & > span {
+      width: 2.75rem;
+    }
+  }
+
+  /* On / Off switch: same as the framework's Joomla switcher (44 x 24 pill, grey off, blue on, white knob) */
+  & .bee-addons-switch {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--b-line-strong);
+    cursor: pointer;
+    transition: background-color .25s var(--b-ease);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+      transition: left .25s var(--b-ease), width .15s var(--b-ease);
+    }
+
+    &:active::after {
+      width: 22px;
+    }
+
+    &[aria-checked="true"] {
+      background: var(--b-blue);
+
+      &::after {
+        left: 23px;
+      }
+
+      &:active::after {
+        left: 19px;
+      }
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: var(--b-focus);
+    }
+  }
+
+  /* Edit / Delete: dark links; hover: info (Edit), error (Delete) */
+  & .bee-addons-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+  }
+
+  & .bee-addons-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--b-ink);
+    font: 500 .875rem/1.4 var(--b-font);
+    cursor: pointer;
+    transition: color .15s;
+
+    /* Icon before the text; only the text is underlined */
+    & i {
+      font-size: .875rem;
+      line-height: 1;
+    }
+
+    & span {
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+      text-underline-offset: .2em;
+      transition: text-decoration-color .15s;
+    }
+
+    &:hover {
+      color: var(--b-blue);
+
+      & span {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    &.is-danger:hover {
+      color: var(--b-danger);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      border-radius: 2px;
+      box-shadow: var(--b-focus);
+    }
+  }
+
+  & .bee-addons-empty {
+    margin: 0;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--b-line);
+    color: var(--b-muted);
+    font: var(--b-desc-font);
+  }
+}
+
+.bee-addons-dialog {
+  max-width: 34rem;
+
+  & .bee-addons-form {
+    margin: 0;
+  }
+
+  & .bee-dialog-body {
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  & .bee-addons-field {
+    display: grid;
+    gap: .375rem;
+    margin: 0;
+
+    & .bee-label {
+      margin: 0;
+      color: var(--b-ink, #1e1919);
+      font: 600 .875rem/1.4 var(--b-font, Inter, system-ui, sans-serif);
+    }
+
+    & .bee-input {
+      box-sizing: border-box;
+      width: 100%;
+    }
+  }
+
+  /* CSS / JS files: one path per line */
+  & .bee-addons-files {
+    min-height: 5.5rem;
+    resize: vertical;
+    font: 400 .8125rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre;
+  }
+
+  /* Files of the add-ons folder: a click adds one as a new line */
+  & .bee-addons-found {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem;
+    color: var(--b-muted, #736c64);
+    font: 400 .75rem/1.5 var(--b-font, Inter, system-ui, sans-serif);
+
+    & > span {
+      margin-inline-end: .125rem;
+    }
+  }
+
+  & .bee-addons-file {
+    padding: .125rem .5rem;
+    border: 1px solid var(--b-line, #ddd);
+    border-radius: 999px;
+    background: var(--b-bg, #fff);
+    color: var(--b-ink, #1e1919);
+    font: 400 .75rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--b-ink, #1e1919);
+    }
+
+    &:focus-visible {
+      outline: 0;
+      box-shadow: var(--b-focus);
+    }
+  }
+
+  & .bee-addons-check {
+    display: flex;
+    align-items: flex-start;
+    gap: .625rem;
+    margin: 1rem 0 0;
+    cursor: pointer;
+
+    & input {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      margin-top: .1875rem;
+      accent-color: var(--b-ink);
+    }
+
+    & span {
+      display: grid;
+      gap: .125rem;
+    }
+
+    & small {
+      color: var(--b-muted);
+      font-size: .8125rem;
+    }
+  }
+
+  & .bee-addons-hint {
+    margin: -.25rem 0 0;
+    color: var(--b-muted, #736c64);
+    font: 400 .75rem/1.5 var(--b-font, Inter, system-ui, sans-serif);
+
+    & code {
+      font: .75rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--b-ink, #1e1919);
+    }
+  }
+}
+
+/* Preset scale dropdowns (Elements tab, js/admin/scale.js): step name, size in a right-aligned column.
+   The <select> under it is hidden and keeps the value. */
+.bee-scale {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.bee-scale-btn,
+.bee-scale-list [role="option"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .625rem;
+}
+
+.bee-scale-btn {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: .375rem .75rem;
+  border: 1px solid var(--b-line-strong);
+  border-radius: var(--b-radius-sm);
+  background: var(--b-bg);
+  color: var(--b-ink);
+  font-size: .875rem;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible,
+  .is-open > & { outline: 0; border-color: var(--b-ink); box-shadow: var(--b-focus); }
+}
+
+.bee-scale-arrow {
+  width: 1rem;
+  height: 1rem;
+  background: var(--b-select-arrow) center / 1rem no-repeat;
+  transition: transform .15s;
+
+  .is-open & { transform: rotate(180deg); }
+}
+
+.bee-scale-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bee-scale-size {
+  min-width: 3.25ch;
+  color: var(--b-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.bee-scale-list {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + .25rem);
+  z-index: 20;
+  max-height: 18rem;
+  margin: 0;
+  padding: .25rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-radius-sm);
+  background: var(--b-bg);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, .25);
+  font-size: .875rem;
+
+  &:focus { outline: 0; }
+
+  .is-up > & { top: auto; bottom: calc(100% + .25rem); }
+
+  & [role="option"] {
+    min-height: 2.125rem;
+    padding: .25rem .5rem;
+    border-radius: calc(var(--b-radius-sm) - 2px);
+    color: var(--b-ink);
+    cursor: pointer;
+  }
+
+  & .is-inherit { border-bottom: 1px solid var(--b-line); border-radius: 0; margin-bottom: .25rem; }
+  & .is-active { background: var(--b-hover); }
+  & [aria-selected="true"] { font-weight: 600; }
+  & [aria-selected="true"] .bee-scale-size { color: var(--b-ink); }
+}
+
+
+/* Section settings (Layout tab, gear of a section), two tabs: Layout (padding, width, height, visibility,
+   extra class) and Style (colors, background image). Head, tabs, result and foot stay; only the body scrolls. */
+.bee-section-dlg {
+  max-width: 34rem;
+  overflow: hidden;
+
+  & form {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: 0;
+  }
+
+  & .bee-dialog-head,
+  & .bee-section-dlg-tabs,
+  & .bee-section-dlg-result,
+  & .bee-dialog-foot { flex: none; }
+
+  & .bee-dialog-head { border-bottom: 0; padding-bottom: .5rem; }
+
+  & .bee-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+
+  & .bee-section-dlg-panel {
+    display: grid;
+    gap: 1.25rem;
+
+    &[hidden] { display: none; }
+  }
+
+  /* Tabs: underlined, a dot when the tab has a setting */
+  & .bee-section-dlg-tabs {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0 1.25rem;
+    border-bottom: 1px solid var(--b-line, #ddd);
+  }
+
+  & .bee-section-dlg-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 -1px;
+    padding: .625rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--b-muted, #736c64);
+    font: 500 .875rem/1.4 var(--b-font, Inter, system-ui, sans-serif);
+    cursor: pointer;
+
+    & i { font-size: .875rem; }
+
+    &:hover { color: var(--b-ink, #1e1919); }
+
+    &[aria-selected="true"] {
+      border-bottom-color: var(--b-ink, #1e1919);
+      color: var(--b-ink, #1e1919);
+    }
+
+    &:focus-visible { outline: 0; border-radius: 2px; box-shadow: var(--b-focus); }
+  }
+
+  & .bee-section-dlg-dot {
+    width: .375rem;
+    height: .375rem;
+    border-radius: 50%;
+    background: var(--b-blue, #0061fe);
+
+    &[hidden] { display: none; }
+  }
+
+  /* Background image: Joomla's media field without its preview (room in the dialog); the clear button stays */
+  & joomla-field-media .field-media-preview { display: none; }
+
+  /* Background image options: usable once there is an image */
+  & [data-image-options].is-disabled { opacity: .5; }
+
+  & .bee-section-dlg-group {
+    display: grid;
+    gap: .625rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & legend {
+      float: none;
+      width: auto;
+      margin: 0 0 .625rem;
+      padding: 0;
+      font: 600 .875rem/1.4 var(--b-font, Inter, system-ui, sans-serif);
+      color: var(--b-ink);
+    }
+  }
+
+  & .bee-section-dlg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem 1rem;
+  }
+
+  & .bee-section-dlg-field {
+    display: grid;
+    gap: .375rem;
+    min-width: 0;
+    margin: 0;
+
+    & .bee-label {
+      margin: 0;
+      color: var(--b-ink, #1e1919);
+      font: 500 .8125rem/1.4 var(--b-font, Inter, system-ui, sans-serif);
+    }
+  }
+
+  & .bee-section-dlg-color {
+    position: relative;
+    display: block;
+
+    & i {
+      position: absolute;
+      inset-inline-start: .625rem;
+      top: 50%;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+      transform: translateY(-50%);
+      pointer-events: none;
+
+      &.is-empty {
+        background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--b-line-strong, #ccc) 3px 4px);
+      }
+    }
+
+    & select { padding-inline-start: 2.125rem; }
+  }
+
+  & .bee-select,
+  & .bee-input { width: 100%; box-sizing: border-box; }
+
+  & .bee-section-dlg-hint {
+    margin: 0;
+    color: var(--b-muted, #736c64);
+    font: 400 .75rem/1.5 var(--b-font, Inter, system-ui, sans-serif);
+  }
+
+  & .bee-section-dlg-result {
+    display: grid;
+    gap: .375rem;
+    margin: 0 1.25rem .25rem;
+    padding: .75rem .875rem;
+    border-radius: var(--b-radius-sm, .375rem);
+    background: var(--b-soft, rgba(0, 0, 0, .04));
+
+    & .bee-label {
+      margin: 0;
+      color: var(--b-muted, #736c64);
+      font: 500 .75rem/1.4 var(--b-font, Inter, system-ui, sans-serif);
+    }
+
+    & code {
+      padding: 0;
+      background: none;
+      color: var(--b-ink);
+      font: .8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+    }
+  }
+
+  & .bee-dialog-foot .bee-dialog-spacer { flex: 1; }
+
+  @media (max-width: 575.98px) {
+    & .bee-section-dlg-grid { grid-template-columns: 1fr; }
+  }
+}
+
+@keyframes bee-acc-in {
+  from { opacity: 0; transform: translateY(-.375rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.bee-admin-root) .bee-acc-row.is-entering { animation: none; }
+}
+
+/* Icons ------------------------------------------------------------------
+   Bee's own SVG files (media/images/icons), no icon font: <i class="bee-icon bee-icon-gear" aria-hidden="true"></i>.
+   The SVG is a mask on ::before, so an icon follows the color and font-size of its element.
+   New icon: add the .svg (24 x 24, stroke #000) and its line below. */
+.bee-icon {
+  font-style: normal;
+  line-height: 1;
+}
+
+.bee-icon::before {
+  content: "";
+  display: inline-block;
+  width: 1.125em;
+  height: 1.125em;
+  background: currentColor;
+  vertical-align: -.1875em;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .bee-icon::before { background: CanvasText; }
+}
+
+.bee-icon-arrow-down::before { -webkit-mask-image: url("../images/icons/arrow-down.svg"); mask-image: url("../images/icons/arrow-down.svg"); }
+.bee-icon-arrow-left::before { -webkit-mask-image: url("../images/icons/arrow-left.svg"); mask-image: url("../images/icons/arrow-left.svg"); }
+.bee-icon-arrow-right::before { -webkit-mask-image: url("../images/icons/arrow-right.svg"); mask-image: url("../images/icons/arrow-right.svg"); }
+.bee-icon-arrow-up::before { -webkit-mask-image: url("../images/icons/arrow-up.svg"); mask-image: url("../images/icons/arrow-up.svg"); }
+.bee-icon-arrow-up-right-from-square::before { -webkit-mask-image: url("../images/icons/arrow-up-right-from-square.svg"); mask-image: url("../images/icons/arrow-up-right-from-square.svg"); }
+.bee-icon-bars::before { -webkit-mask-image: url("../images/icons/bars.svg"); mask-image: url("../images/icons/bars.svg"); }
+.bee-icon-book-open::before { -webkit-mask-image: url("../images/icons/book-open.svg"); mask-image: url("../images/icons/book-open.svg"); }
+.bee-icon-box-archive::before { -webkit-mask-image: url("../images/icons/box-archive.svg"); mask-image: url("../images/icons/box-archive.svg"); }
+.bee-icon-calendar::before { -webkit-mask-image: url("../images/icons/calendar.svg"); mask-image: url("../images/icons/calendar.svg"); }
+.bee-icon-check::before { -webkit-mask-image: url("../images/icons/check.svg"); mask-image: url("../images/icons/check.svg"); }
+.bee-icon-chevron-down::before { -webkit-mask-image: url("../images/icons/chevron-down.svg"); mask-image: url("../images/icons/chevron-down.svg"); }
+.bee-icon-circle::before { -webkit-mask-image: url("../images/icons/circle.svg"); mask-image: url("../images/icons/circle.svg"); }
+.bee-icon-circle-info::before { -webkit-mask-image: url("../images/icons/circle-info.svg"); mask-image: url("../images/icons/circle-info.svg"); }
+.bee-icon-code::before { -webkit-mask-image: url("../images/icons/code.svg"); mask-image: url("../images/icons/code.svg"); }
+.bee-icon-copy::before { -webkit-mask-image: url("../images/icons/copy.svg"); mask-image: url("../images/icons/copy.svg"); }
+.bee-icon-cube::before { -webkit-mask-image: url("../images/icons/cube.svg"); mask-image: url("../images/icons/cube.svg"); }
+.bee-icon-eye-dropper::before { -webkit-mask-image: url("../images/icons/eye-dropper.svg"); mask-image: url("../images/icons/eye-dropper.svg"); }
+.bee-icon-eye-slash::before { -webkit-mask-image: url("../images/icons/eye-slash.svg"); mask-image: url("../images/icons/eye-slash.svg"); }
+.bee-icon-file-code::before { -webkit-mask-image: url("../images/icons/file-code.svg"); mask-image: url("../images/icons/file-code.svg"); }
+.bee-icon-file-export::before { -webkit-mask-image: url("../images/icons/file-export.svg"); mask-image: url("../images/icons/file-export.svg"); }
+.bee-icon-file-import::before { -webkit-mask-image: url("../images/icons/file-import.svg"); mask-image: url("../images/icons/file-import.svg"); }
+.bee-icon-floppy-disk::before { -webkit-mask-image: url("../images/icons/floppy-disk.svg"); mask-image: url("../images/icons/floppy-disk.svg"); }
+.bee-icon-font::before { -webkit-mask-image: url("../images/icons/font.svg"); mask-image: url("../images/icons/font.svg"); }
+.bee-icon-gauge-high::before { -webkit-mask-image: url("../images/icons/gauge-high.svg"); mask-image: url("../images/icons/gauge-high.svg"); }
+.bee-icon-gear::before { -webkit-mask-image: url("../images/icons/gear.svg"); mask-image: url("../images/icons/gear.svg"); }
+.bee-icon-image::before { -webkit-mask-image: url("../images/icons/image.svg"); mask-image: url("../images/icons/image.svg"); }
+.bee-icon-life-ring::before { -webkit-mask-image: url("../images/icons/life-ring.svg"); mask-image: url("../images/icons/life-ring.svg"); }
+.bee-icon-list::before { -webkit-mask-image: url("../images/icons/list.svg"); mask-image: url("../images/icons/list.svg"); }
+.bee-icon-list-check::before { -webkit-mask-image: url("../images/icons/list-check.svg"); mask-image: url("../images/icons/list-check.svg"); }
+.bee-icon-list-ul::before { -webkit-mask-image: url("../images/icons/list-ul.svg"); mask-image: url("../images/icons/list-ul.svg"); }
+.bee-icon-paintbrush::before { -webkit-mask-image: url("../images/icons/paintbrush.svg"); mask-image: url("../images/icons/paintbrush.svg"); }
+.bee-icon-palette::before { -webkit-mask-image: url("../images/icons/palette.svg"); mask-image: url("../images/icons/palette.svg"); }
+.bee-icon-pen::before { -webkit-mask-image: url("../images/icons/pen.svg"); mask-image: url("../images/icons/pen.svg"); }
+.bee-icon-pen-to-square::before { -webkit-mask-image: url("../images/icons/pen-to-square.svg"); mask-image: url("../images/icons/pen-to-square.svg"); }
+.bee-icon-plus::before { -webkit-mask-image: url("../images/icons/plus.svg"); mask-image: url("../images/icons/plus.svg"); }
+.bee-icon-puzzle-piece::before { -webkit-mask-image: url("../images/icons/puzzle-piece.svg"); mask-image: url("../images/icons/puzzle-piece.svg"); }
+.bee-icon-rotate-left::before { -webkit-mask-image: url("../images/icons/rotate-left.svg"); mask-image: url("../images/icons/rotate-left.svg"); }
+.bee-icon-shapes::before { -webkit-mask-image: url("../images/icons/shapes.svg"); mask-image: url("../images/icons/shapes.svg"); }
+.bee-icon-sidebar-flip::before { -webkit-mask-image: url("../images/icons/sidebar-flip.svg"); mask-image: url("../images/icons/sidebar-flip.svg"); }
+.bee-icon-sliders::before { -webkit-mask-image: url("../images/icons/sliders.svg"); mask-image: url("../images/icons/sliders.svg"); }
+.bee-icon-square::before { -webkit-mask-image: url("../images/icons/square.svg"); mask-image: url("../images/icons/square.svg"); }
+.bee-icon-table-cells::before { -webkit-mask-image: url("../images/icons/table-cells.svg"); mask-image: url("../images/icons/table-cells.svg"); }
+.bee-icon-table-columns::before { -webkit-mask-image: url("../images/icons/table-columns.svg"); mask-image: url("../images/icons/table-columns.svg"); }
+.bee-icon-table-layout::before { -webkit-mask-image: url("../images/icons/table-layout.svg"); mask-image: url("../images/icons/table-layout.svg"); }
+.bee-icon-tag::before { -webkit-mask-image: url("../images/icons/tag.svg"); mask-image: url("../images/icons/tag.svg"); }
+.bee-icon-trash-can::before { -webkit-mask-image: url("../images/icons/trash-can.svg"); mask-image: url("../images/icons/trash-can.svg"); }
+.bee-icon-triangle-exclamation::before { -webkit-mask-image: url("../images/icons/triangle-exclamation.svg"); mask-image: url("../images/icons/triangle-exclamation.svg"); }
+.bee-icon-user::before { -webkit-mask-image: url("../images/icons/user.svg"); mask-image: url("../images/icons/user.svg"); }
+.bee-icon-xmark::before { -webkit-mask-image: url("../images/icons/xmark.svg"); mask-image: url("../images/icons/xmark.svg"); }

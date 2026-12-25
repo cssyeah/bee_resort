@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "bee_resort",
+  "version": "1.0.0",
+  "description": "Bee Resort template assets",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "template.bee_resort",
+      "type": "style",
+      "uri": "templates/bee_resort/css/template.min.css"
+    },
+    {
+      "name": "template.bee_resort",
+      "type": "script",
+      "uri": "templates/bee_resort/js/template.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

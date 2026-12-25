@@ -1,0 +1,20 @@
+.bee-footer {
+  --bee-section-bg: var(--bee-footer-bg);
+  --bee-body-color: var(--bee-footer-color);
+  // Footer links (Bootstrap reads the --bs-link-* values).
+  --bee-link-color: var(--bee-footer-link-color);
+  --bee-link-hover-color: var(--bee-footer-link-hover-color);
+  --bs-link-color: var(--bee-footer-link-color);
+  --bs-link-color-rgb: var(--bee-footer-link-color-rgb);
+  --bs-link-hover-color: var(--bee-footer-link-hover-color);
+  --bs-link-hover-color-rgb: var(--bee-footer-link-hover-color-rgb);
+  margin-top: auto;
+  border-top: 1px solid var(--bs-border-color);
+  font-size: .9375rem;
+
+  &-start, &-end { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  p:last-child, ul:last-child { margin: 0; }
+  &-copy { color: var(--bee-muted-color); }
+}
+
+.bee-page > .bee-footer { margin-top: auto; }

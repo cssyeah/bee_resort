@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <title>Photo gallery</title>
+  <categories>
+    <value>Media</value>
+  </categories>
+  <assets>
+    <scripts></scripts>
+    <stylesheets></stylesheets>
+  </assets>
+  <fields>
+    <fieldset name="items_set" label="Photos">
+      <field name="items" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" label="Photos">
+        <form>
+          <field name="image" type="media" label="Image" />
+          <field name="alt" type="text" label="Image description" />
+          <field name="category" type="text" label="Filter category" />
+          <field name="size" type="list" default="" label="Size">
+            <option value="">Normal</option>
+            <option value="wide">Wide</option>
+            <option value="tall">Tall</option>
+            <option value="big">Wide and tall</option>
+          </field>
+        </form>
+      </field>
+    </fieldset>
+    <fieldset name="parts" label="Display">
+      <field name="heading_position" type="list" default="none" label="Heading position" description="The heading itself (Sub Title, Section Title, Description, More Button) is in the Extra Settings tab.">
+        <option value="aside">Side column</option>
+        <option value="top">Above, buttons at the end</option>
+        <option value="center">Above, centered</option>
+        <option value="none">Hidden</option>
+      </field>
+      <field name="heading_sticky" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Heading follows the scroll" showon="heading_position:aside">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="show_filter" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Filter buttons">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="lightbox" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Open photos in a lightbox">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="columns" type="list" default="4" label="Columns">
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </field>
+    </fieldset>
+    <fieldset name="button2" label="Second button">
+      <field name="btn2_label" type="text" label="Label" />
+      <field name="btn2_url" type="text" label="URL" description="A full URL, #anchor, or index.php?Itemid=101 for a menu item." />
+      <field name="btn2_type" type="list" default="btn-secondary" label="Type">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+    </fieldset>
+  </fields>
+</form>

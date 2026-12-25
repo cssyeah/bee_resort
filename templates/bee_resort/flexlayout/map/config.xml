@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <title>Map and directions</title>
+  <categories>
+    <value>Contact</value>
+  </categories>
+  <assets>
+    <scripts></scripts>
+    <stylesheets></stylesheets>
+  </assets>
+  <fields>
+    <fieldset name="items_set" label="Place">
+      <field name="address" type="text" label="Address on the map" default="Bai Dai Phu Quoc" />
+      <field name="zoom" type="number" label="Zoom" default="12" min="1" max="20" />
+      <field name="items" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" label="Directions">
+        <form>
+          <field name="title" type="text" label="Time / way" />
+          <field name="text" type="textarea" label="Text" rows="3" filter="safehtml" />
+        </form>
+      </field>
+    </fieldset>
+    <fieldset name="parts" label="Display">
+      <field name="heading_position" type="list" default="aside" label="Heading position" description="The heading itself (Sub Title, Section Title, Description, More Button) is in the Extra Settings tab.">
+        <option value="aside">Side column</option>
+        <option value="top">Above, buttons at the end</option>
+        <option value="center">Above, centered</option>
+        <option value="none">Hidden</option>
+      </field>
+      <field name="heading_sticky" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Heading follows the scroll" showon="heading_position:aside">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="show_map" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Map">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_directions" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Directions">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+    </fieldset>
+    <fieldset name="button2" label="Second button">
+      <field name="btn2_label" type="text" label="Label" />
+      <field name="btn2_url" type="text" label="URL" description="A full URL, #anchor, or index.php?Itemid=101 for a menu item." />
+      <field name="btn2_type" type="list" default="btn-secondary" label="Type">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+    </fieldset>
+  </fields>
+</form>

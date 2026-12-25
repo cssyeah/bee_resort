@@ -1,0 +1,69 @@
+// Sections, containers and the main grid.
+
+.container,
+.container-fluid {
+  --bs-gutter-x: calc(var(--bee-gutter, 1.5rem) * 1);
+  padding-inline: var(--bee-gutter, 1.5rem);
+}
+
+// --bee-container is the outer width (Layout Settings), the gutters are inside it, as in Bootstrap.
+.container { max-width: var(--bee-container, 1320px); }
+
+// Rows follow the Gutter of Layout Settings (Bootstrap's .row sets its own 1.5rem). A row with a g-* / gx-*
+// class keeps the gutter it asks for; .bee-gutter (utilities) sets both directions to the Gutter.
+.row:not([class*="g-"], [class*="gx-"]) { --bs-gutter-x: var(--bee-gutter, 1.5rem); }
+
+// A section paints its own background and may re-color its text (set in the admin).
+.bee-section {
+  --bs-body-color: var(--bee-body-color);
+  --bs-body-color-rgb: var(--bee-body-color-rgb);
+  --bs-heading-color: var(--bee-heading-color);
+  position: relative;
+  background: var(--bee-section-bg, transparent);
+  color: var(--bs-body-color);
+}
+
+// A palette (data-bee-palette="nature") repaints its area with the palette's page colors.
+// :where() keeps it weaker than .bee-header / .bee-footer and the admin's section background.
+:where([data-bee-palette]) { --bee-section-bg: var(--bee-body-bg); }
+[data-bee-palette]:not(.bee-section) {
+  background-color: var(--bee-body-bg);
+  color: var(--bee-body-color);
+}
+
+.bee-section.has-bg + .bee-section.has-bg { border-top: 1px solid var(--bs-border-color); }
+
+$bee-spaces: (none: 0, sm: .5, md: 1, lg: 1.5);
+@each $name, $factor in $bee-spaces {
+  .bee-space-#{$name} { padding-block: calc(var(--bee-section-space, 4rem) * #{$factor}); }
+}
+
+// Section spacing (.pt-* / .pb-* / .py-*, section settings): three quarters on phones.
+@include media-breakpoint-down(md) {
+  :root { --bee-space-scale: .75; }
+}
+
+.bee-section > :where(.container, .container-fluid) > :last-child { margin-bottom: 0; }
+
+@include media-breakpoint-down(lg) {
+  .bee-sidebar-start { order: 2; }
+  .bee-sidebar-end   { order: 3; }
+}
+
+.bee-content > * + * { margin-top: 1.5rem; }
+
+.bee-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bee-bar {
+  font-size: .875rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  padding-block: .5rem;
+
+  // A Bootstrap row (blocks/header.php): the columns bring the gutters.
+  &-start, &-end { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+  p:last-child { margin: 0; }
+}

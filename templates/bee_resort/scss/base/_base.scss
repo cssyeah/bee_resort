@@ -1,0 +1,60 @@
+// Global element styles on top of Bootstrap reboot.
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: var(--bee-ls-base, normal);
+}
+
+.bee-page { flex: 1 0 auto; display: flex; flex-direction: column; }
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--bee-font-heading, inherit);
+  font-weight: var(--bee-fw-heading, 700);
+  line-height: var(--bee-lh-heading, 1.2);
+  letter-spacing: var(--bee-ls-heading, -.01em);
+  text-wrap: balance;
+}
+
+h1, .h1 { font-size: var(--bee-fs-h1, clamp(2rem, 1.4rem + 2.4vw, 3rem)); }
+h2, .h2 { font-size: var(--bee-fs-h2, clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem)); }
+h3, .h3 { font-size: var(--bee-fs-h3, clamp(1.375rem, 1.2rem + .75vw, 1.75rem)); }
+h4, .h4 { font-size: var(--bee-fs-h4, 1.25rem); }
+h5, .h5 { font-size: var(--bee-fs-h5, 1.125rem); }
+h6, .h6 { font-size: var(--bee-fs-h6, 1rem); }
+
+p { text-wrap: pretty; }
+
+a { text-underline-offset: .2em; transition: color .15s; }
+a:active { color: var(--bee-link-active-color); }
+
+:focus-visible { @include bee-focus-ring; }
+
+::selection { background: var(--bee-accent); color: var(--bee-on-accent); }
+
+img, svg, video { max-width: 100%; height: auto; }
+
+hr { border-color: var(--bs-border-color); opacity: 1; }
+
+.text-muted { color: var(--bee-muted-color) !important; }
+
+.bee-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  z-index: 1100;
+  padding: .5rem 1rem;
+  border-radius: var(--bs-border-radius);
+  background: var(--bee-primary);
+  color: var(--bee-on-primary);
+}
+
+.bee-content:focus { outline: 0; }

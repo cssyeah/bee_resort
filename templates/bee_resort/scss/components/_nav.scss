@@ -1,0 +1,204 @@
+// Main navigation: .bee-nav-bar (header) and .bee-nav-stack (offcanvas).
+
+.bee-nav {
+  font-family: var(--bee-font-nav, inherit);
+  font-size: var(--bee-fs-nav, inherit);
+  line-height: var(--bee-lh-nav, inherit);
+  letter-spacing: var(--bee-ls-nav, normal);
+
+  &-list, &-sub { list-style: none; margin: 0; padding: 0; }
+
+  &-item { position: relative; }
+
+  &-link {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: inherit;
+    font-weight: var(--bee-fw-nav, 500);
+    text-decoration: none !important;
+  }
+
+  &-toggle {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    svg { transition: transform .2s; }
+    [aria-expanded="true"] > & svg,
+    &[aria-expanded="true"] svg { transform: rotate(180deg); }
+  }
+}
+
+// ---- Bar (desktop header) ----
+// Colors: Colors tab > Color roles > Menu (--bee-menu-*). Not set: the header's text and the page colors.
+.bee-nav-bar {
+  > .bee-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+
+    > .bee-nav-item {
+      display: flex;
+      align-items: center;
+
+      > .bee-nav-link {
+        padding: .5rem .75rem;
+        border-radius: var(--bee-radius-pill);
+        color: var(--bee-menu-color, inherit);
+        transition: background-color .15s, color .15s;
+      }
+
+      > .bee-nav-link:hover,
+      &.is-open > .bee-nav-link { background: var(--bee-base-200); color: var(--bee-menu-hover-color, var(--bee-menu-color, inherit)); }
+
+      &.is-active > .bee-nav-link { background: var(--bee-base-200); color: var(--bee-menu-active-color, var(--bee-menu-color, inherit)); font-weight: 600; }
+
+      > .bee-nav-toggle { width: 1.25rem; height: 1.25rem; margin-inline-start: -.5rem; margin-inline-end: .25rem; color: var(--bee-menu-color, inherit); }
+    }
+  }
+
+  .bee-nav-drop {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 1010;
+    min-width: 14rem;
+    padding: .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bee-radius-card);
+    background: var(--bee-menu-drop-bg, var(--bee-body-bg));
+    color: var(--bee-menu-drop-color, var(--bee-body-color));
+    box-shadow: 0 16px 32px -16px rgba(0, 0, 0, .18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(.375rem);
+    transition: opacity .15s, transform .15s, visibility .15s;
+  }
+
+  // Nested levels open sideways.
+  .bee-nav-sub .bee-nav-drop { top: -.5rem; inset-inline-start: 100%; }
+
+  .bee-nav-sub .bee-nav-item { display: flex; align-items: center; }
+  .bee-nav-sub .bee-nav-link {
+    flex: 1;
+    padding: .5rem .75rem;
+    border-radius: var(--bs-border-radius);
+    color: var(--bee-menu-drop-color, inherit);
+    transition: background-color .15s, color .15s;
+    &:hover { background: var(--bee-menu-drop-hover-bg, var(--bee-base-200)); color: var(--bee-menu-drop-hover-color, var(--bee-menu-drop-color, inherit)); }
+  }
+  .bee-nav-sub .is-active > .bee-nav-link { color: var(--bee-menu-drop-active-color, var(--bee-menu-drop-color, inherit)); }
+  .bee-nav-sub .bee-nav-toggle { width: 1.5rem; height: 1.5rem; svg { transform: rotate(-90deg); } }
+
+  .is-open > .bee-nav-drop { opacity: 1; visibility: visible; transform: none; }
+
+  &[data-trigger="hover"] .bee-nav-item:hover > .bee-nav-drop,
+  &[data-trigger="hover"] .bee-nav-item:focus-within > .bee-nav-drop { opacity: 1; visibility: visible; transform: none; }
+
+  // ---- Mega menu (Navigation tab of the template style): rows of columns ----
+  // Width: container / full => under the whole header; auto / custom => under the item (start / end)
+  // or centered in the header (center).
+  .is-mega-container,
+  .is-mega-full,
+  .is-mega-center { position: static; }
+
+  .bee-mega {
+    --bee-mega-gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .bee-mega-container { inset-inline: 0; }
+
+  .bee-mega-full {
+    inset-inline-start: calc(50% - 50vw);
+    width: 100vw;
+    border-radius: 0;
+    border-inline: 0;
+    padding-inline: 0;
+  }
+
+  .bee-mega-auto,
+  .bee-mega-custom {
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+
+    .bee-mega-col { min-width: 11rem; }
+  }
+
+  .bee-mega-custom { width: min(var(--bee-mega-width, 40rem), calc(100vw - 2rem)); }
+
+  .bee-mega-auto.bee-mega-end,
+  .bee-mega-custom.bee-mega-end { inset-inline: auto 0; }
+
+  .bee-mega-auto.bee-mega-center,
+  .bee-mega-custom.bee-mega-center { inset-inline: 0; margin-inline: auto; }
+
+  .bee-mega-row {
+    display: flex;
+    gap: var(--bee-mega-gap);
+
+    & + & {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--bs-border-color);
+    }
+  }
+
+  .bee-mega-col {
+    flex: 1 1 0;
+    min-width: 0;
+
+    // Width out of 12 (Navigation tab): 4 => a third of the row.
+    &[style*="--bee-span"] { flex: 0 0 calc(var(--bee-span) * (100% + var(--bee-mega-gap)) / 12 - var(--bee-mega-gap)); }
+  }
+
+  .bee-mega-title {
+    margin: 0 0 .5rem;
+    padding-inline: .75rem;
+    color: var(--bee-muted-color, var(--bee-muted));
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .bee-mega-list + .bee-mega-list,
+  .bee-mega-list + .bee-mega-module,
+  .bee-mega-module + .bee-mega-list,
+  .bee-mega-module + .bee-mega-module { margin-top: 1rem; }
+
+  // Sub items of a column: always open, listed under their parent.
+  .bee-mega .bee-nav-sub .bee-nav-sub { padding-inline-start: .75rem; }
+  .bee-mega .bee-nav-sub .bee-nav-item { flex-wrap: wrap; }
+  .bee-mega .bee-nav-sub .bee-nav-drop { position: static; flex-basis: 100%; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; padding: 0; min-width: 0; background: none; }
+  .bee-mega .bee-nav-sub .bee-nav-toggle { display: none; }
+}
+
+.bee-header-inner { position: relative; }
+
+// A full width mega panel is 100vw wide: no horizontal scroll bar for the scroll bar's width.
+.bee-header { overflow-x: clip; }
+
+// ---- Stack (offcanvas / mobile) ----
+.bee-nav-stack {
+  .bee-nav-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+
+  .bee-nav-link { padding: .75rem 0; }
+  .is-active > .bee-nav-link { font-weight: 700; }
+  .bee-nav-toggle { width: 2.25rem; height: 2.25rem; border-radius: var(--bs-border-radius); &:hover { background: var(--bee-base-200); } }
+
+  .bee-nav-drop { grid-column: 1 / -1; display: none; padding-inline-start: 1rem; }
+  .is-open > .bee-nav-drop { display: block; }
+  .bee-nav-sub .bee-nav-item:last-child { border-bottom: 0; }
+}

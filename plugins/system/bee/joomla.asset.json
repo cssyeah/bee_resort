@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_system_bee",
+  "version": "1.0.0",
+  "description": "Bee Framework assets. Version = the release (bee.xml, Bee::VERSION); the URL version of each file is its date (Bee::assets()).",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg_system_bee.runtime",
+      "description": "Frontend runtime: navigation, offcanvas, light/dark switch, back to top (~2 KB).",
+      "type": "script",
+      "uri": "plugins/system/bee/media/js/runtime.js",
+      "attributes": { "type": "module" },
+      "version": "1.0.0"
+    },
+    {
+      "name": "plg_system_bee.admin",
+      "type": "style",
+      "uri": "plugins/system/bee/media/css/admin.css",
+      "version": "1.0.0"
+    },
+    {
+      "name": "plg_system_bee.admin",
+      "type": "script",
+      "uri": "plugins/system/bee/media/js/admin/index.js",
+      "attributes": { "type": "module" },
+      "dependencies": ["core"],
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <title>Info list (features, stats, values, timeline, agenda, testimonials)</title>
+  <categories>
+    <value>Info list</value>
+  </categories>
+  <assets>
+    <scripts></scripts>
+    <stylesheets></stylesheets>
+  </assets>
+  <fields>
+    <fieldset name="items_set" label="Items">
+      <field name="items" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" label="Items">
+        <form>
+          <field name="icon" type="list" default="" label="Icon">
+            <option value="">-</option>
+            <option value="wave">Wave</option>
+            <option value="sun">Sun</option>
+            <option value="leaf">Leaf</option>
+            <option value="spa">Spa</option>
+            <option value="dish">Dish</option>
+            <option value="glass">Glass</option>
+            <option value="boat">Boat</option>
+            <option value="yoga">Yoga</option>
+            <option value="bed">Bed</option>
+            <option value="wifi">Wifi</option>
+            <option value="car">Car</option>
+            <option value="heart">Heart</option>
+          </field>
+          <field name="icon_class" type="text" label="or Font Awesome class" hint="fa-solid fa-star" />
+          <field name="marker" type="text" label="Number / year / date" description="The large value of Stats, the number of Values, the year of Timeline, the date of Agenda." />
+          <field name="title" type="text" label="Title" />
+          <field name="text" type="textarea" label="Text" rows="3" filter="safehtml" />
+          <field name="button" type="text" label="Button label" />
+          <field name="link" type="text" label="Button URL" />
+        </form>
+      </field>
+    </fieldset>
+    <fieldset name="display" label="Display">
+      <field name="heading_position" type="list" default="top" label="Heading position" description="The heading itself (Sub Title, Section Title, Description, More Button) is in the Extra Settings tab.">
+        <option value="aside">Side column</option>
+        <option value="top">Above, buttons at the end</option>
+        <option value="center">Above, centered</option>
+        <option value="none">Hidden</option>
+      </field>
+      <field name="heading_sticky" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Heading follows the scroll" showon="heading_position:aside">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="item_style" type="list" default="feature" label="Style">
+        <option value="feature">Features: icon, title, text</option>
+        <option value="stat">Stats: large value, text</option>
+        <option value="value">Values: number, title, text</option>
+        <option value="timeline">Timeline: year, title, text</option>
+        <option value="agenda">Agenda: date, title, text, button</option>
+        <option value="testimonial">Testimonials: stars, text, name</option>
+      </field>
+      <field name="columns" type="list" default="3" label="Columns" showon="item_style!:timeline">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </field>
+      <field name="button_style" type="list" default="btn-outline-primary" label="Button style" showon="show_button:1">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+    </fieldset>
+    <fieldset name="parts" label="Show / hide">
+      <field name="show_icon" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Icon">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_marker" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Number / year / date">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_stars" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Stars" showon="item_style:testimonial">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_title" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Title">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_text" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Text">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_button" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Button">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+    </fieldset>
+    <fieldset name="button2" label="Second button">
+      <field name="btn2_label" type="text" label="Label" />
+      <field name="btn2_url" type="text" label="URL" description="A full URL, #anchor, or index.php?Itemid=101 for a menu item." />
+      <field name="btn2_type" type="list" default="btn-secondary" label="Type">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+    </fieldset>
+  </fields>
+</form>

@@ -1,0 +1,64 @@
+// --bee-* defaults (overridden by css/generated/style-<id>.css, loaded after this file)
+:root {
+  @include bee-palette($bee-light);
+
+  // Radius and control sizes: written by the plugin from bee.json "scales" (see abstracts/_config.scss).
+  @each $role, $token in $bee-roles {
+    --bee-#{$role}: var(--bee-#{$token});
+    --bee-#{$role}-rgb: var(--bee-#{$token}-rgb);
+  }
+}
+
+[data-bee-scheme="dark"] {
+  color-scheme: dark;
+  @include bee-palette($bee-dark);
+}
+
+// Bridge: Bootstrap reads --bs-*, Bee owns --bee-*.
+// Declared on every element that can carry a scheme or a palette, so the values resolve again there.
+:root,
+[data-bs-theme],
+[data-bee-palette] {
+  --bs-body-bg: var(--bee-body-bg);
+  --bs-body-bg-rgb: var(--bee-body-bg-rgb);
+  --bs-body-color: var(--bee-body-color);
+  --bs-body-color-rgb: var(--bee-body-color-rgb);
+  --bs-emphasis-color: var(--bee-base-content);
+  --bs-emphasis-color-rgb: var(--bee-base-content-rgb);
+  --bs-heading-color: var(--bee-heading-color);
+  --bs-secondary-color: var(--bee-muted-color);
+  --bs-secondary-color-rgb: var(--bee-muted-color-rgb);
+  --bs-secondary-bg: var(--bee-base-200);
+  --bs-tertiary-bg: var(--bee-base-200);
+  --bs-tertiary-color: var(--bee-muted-color);
+  --bs-border-color: var(--bee-border-color);
+  --bs-border-color-translucent: var(--bee-border-color);
+  --bs-link-color: var(--bee-link-color);
+  --bs-link-color-rgb: var(--bee-link-color-rgb);
+  --bs-link-hover-color: var(--bee-link-hover-color);
+  --bs-link-hover-color-rgb: var(--bee-link-hover-color-rgb);
+  --bs-code-color: var(--bee-danger);
+
+  @each $name in (primary, secondary, success, info, warning, danger) {
+    --bs-#{$name}: var(--bee-#{$name});
+    --bs-#{$name}-rgb: var(--bee-#{$name}-rgb);
+    --bs-#{$name}-text-emphasis: color-mix(in srgb, var(--bee-#{$name}) 75%, var(--bee-base-content));
+    --bs-#{$name}-bg-subtle: color-mix(in srgb, var(--bee-#{$name}) 10%, var(--bee-base-100));
+    --bs-#{$name}-border-subtle: color-mix(in srgb, var(--bee-#{$name}) 30%, var(--bee-base-100));
+  }
+  --bs-light: var(--bee-base-200);
+  --bs-light-rgb: var(--bee-base-200-rgb);
+  --bs-dark: var(--bee-base-content);
+  --bs-dark-rgb: var(--bee-base-content-rgb);
+
+  --bs-body-font-family: var(--bee-font-body, #{$font-family-sans-serif});
+  --bs-body-font-size: var(--bee-fs-base, 1rem);
+  --bs-body-font-weight: var(--bee-fw-base, 400);
+  --bs-body-line-height: var(--bee-lh-base, 1.6);
+
+  --bs-focus-ring-color: rgba(var(--bee-secondary-rgb), .3);
+  --bs-form-valid-color: var(--bee-success);
+  --bs-form-valid-border-color: var(--bee-success);
+  --bs-form-invalid-color: var(--bee-danger);
+  --bs-form-invalid-border-color: var(--bee-danger);
+}

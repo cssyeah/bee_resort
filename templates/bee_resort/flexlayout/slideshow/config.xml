@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <title>Slideshow (Owl Carousel)</title>
+  <categories>
+    <value>Media</value>
+  </categories>
+  <assets>
+    <scripts></scripts>
+    <stylesheets></stylesheets>
+  </assets>
+  <fields>
+    <fieldset name="items_set" label="Slides">
+      <field name="items" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" label="Slides">
+        <form>
+          <field name="image" type="media" label="Image" />
+          <field name="alt" type="text" label="Image description" />
+          <field name="nav" type="text" label="Name in the navigation" description="Used by the navigation style &quot;Slide names&quot;. Empty: the title." />
+          <field name="label" type="text" label="Label" />
+          <field name="title" type="textarea" rows="2" filter="safehtml" label="Title" />
+          <field name="title_style" type="list" default="" label="Title style">
+            <option value="">Heading</option>
+            <option value="wordmark">Large wordmark (brand name)</option>
+          </field>
+          <field name="text" type="textarea" rows="2" filter="safehtml" label="Text" />
+          <field name="button" type="text" label="Button" />
+          <field name="link" type="text" label="Button link" hint="index.php?Itemid=101" />
+          <field name="button2" type="text" label="Second button" />
+          <field name="link2" type="text" label="Second button link" />
+        </form>
+      </field>
+    </fieldset>
+    <fieldset name="look" label="Size and contrast">
+      <field name="height" type="number" default="75" min="30" max="100" label="Height (% of the screen)" />
+      <field name="height_mobile" type="number" default="75" min="30" max="100" label="Height on phones (% of the screen)" />
+      <field name="overlay" type="number" default="50" min="0" max="90" step="5" label="Dark layer over the image (%)" description="Contrast between image and text. 50 or more keeps the text readable on bright photos." />
+      <field name="align" type="list" default="start" label="Text alignment">
+        <option value="start">Start</option>
+        <option value="center">Center</option>
+      </field>
+      <field name="valign" type="list" default="end" label="Text position">
+        <option value="center">Middle</option>
+        <option value="end">Bottom</option>
+      </field>
+      <field name="h1" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="First title is the page title (h1)" description="For a slideshow at the top of a page.">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+    </fieldset>
+    <fieldset name="navigation" label="Navigation">
+      <field name="show_arrows" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Arrows">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="arrows_hover" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Arrows only on hover" description="They appear when the mouse is over the slideshow, or with the keyboard. Touch screens have no hover: there they stay visible." showon="show_arrows:1">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="arrows_mobile" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Arrows on phones" showon="show_arrows:1">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="arrows_position" type="list" default="sides" label="Position of the arrows" showon="show_arrows:1">
+        <option value="sides">Both sides</option>
+        <option value="bottom">Bottom corner</option>
+      </field>
+      <field name="show_dots" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Dots">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="dots_style" type="list" default="dots" label="Style of the dots" showon="show_dots:1">
+        <option value="dots">Dots</option>
+        <option value="lines">Lines</option>
+        <option value="numbers">Numbers</option>
+        <option value="names">Slide names</option>
+      </field>
+      <field name="progress" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Progress around the active dot" description="A white line runs around the dot until the next slide." showon="show_dots:1[AND]dots_style:dots[AND]autoplay:1">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+    </fieldset>
+    <fieldset name="motion" label="Motion">
+      <field name="effect" type="list" default="fade" label="Effect">
+        <option value="fade">Fade</option>
+        <option value="slide">Slide</option>
+      </field>
+      <field name="speed" type="number" default="800" min="100" max="3000" step="100" label="Speed (ms)" />
+      <field name="autoplay" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Change automatically">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="interval" type="number" default="6" min="2" max="60" label="Seconds per slide" showon="autoplay:1" />
+      <field name="pause" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Pause on hover" showon="autoplay:1">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="loop" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Loop">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="drag" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Drag with the mouse">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+    </fieldset>
+    <fieldset name="parts" label="Display">
+      <field name="show_label" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Label">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_title" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Title">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_text" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Text">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_buttons" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Buttons">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+    </fieldset>
+  </fields>
+</form>

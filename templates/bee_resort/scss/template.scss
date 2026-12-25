@@ -1,0 +1,43 @@
+// ============================================================================
+// Bee Resort - template.scss  =>  css/template.min.css
+// Compile with Prepros (or any Dart Sass), output style "compressed".
+// Bootstrap SCSS is NOT shipped: it is imported from Joomla core (media/vendor/bootstrap/scss).
+// Colors, fonts and sizes are runtime CSS variables (--bee-*) written by the Bee plugin,
+// so changing a style never requires recompiling this file.
+// ============================================================================
+
+// 1. Configuration (Sass only, no output)
+@import "abstracts/config";
+@import "abstracts/mixins";
+
+// 2. Bootstrap from Joomla core, only the parts a site template needs
+@import "vendor/bootstrap";
+
+// 3. Design tokens: --bee-* defaults and the --bee-* => --bs-* bridge
+@import "base/tokens";
+@import "base/base";
+
+// 4. Page structure
+@import "layout/page";
+@import "layout/header";
+@import "layout/offcanvas";
+@import "layout/footer";
+
+// 5. Components
+@import "components/buttons";
+@import "components/controls";
+@import "components/nav";
+@import "components/modules";
+@import "components/blocks";
+
+// 6. Joomla core output (com_content, messages, pagination, forms)
+@import "joomla/content";
+@import "joomla/system";
+
+// 7. Bee Resort: header, footer, flex layouts, article pages
+@import "resort/base";
+@import "resort/sections";
+@import "resort/content";
+
+// 8. Helpers last
+@import "utilities/utilities";

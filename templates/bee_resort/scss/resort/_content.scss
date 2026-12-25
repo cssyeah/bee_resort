@@ -1,0 +1,85 @@
+// Articles: booking page (rooms, experiences, offers), story (journal), category blog.
+
+.br-article-head { padding-block: 4rem; @include media-breakpoint-down(md) { padding-block: 2.5rem; } h1 { margin: 0; max-width: 20ch; } }
+
+.br-room-gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 10rem;
+  > :first-child { grid-column: 1 / -1; grid-row: span 2; }
+  @include media-breakpoint-up(md) { grid-template-columns: 2fr 1fr; grid-auto-rows: 17rem; > :first-child { grid-column: 1; grid-row: span 2; } }
+  &.is-single { grid-template-columns: 1fr; > :first-child { grid-column: 1; } }
+}
+
+.br-divider { margin-block: 3rem; opacity: 1; border-color: var(--br-line); border-top-color: currentColor; opacity: .25; }
+
+.br-amenities {
+  --bs-gutter-y: .75rem;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+  li { display: flex; align-items: center; gap: .75rem; &::before { content: ""; flex: none; width: .4rem; height: .4rem; background: var(--bee-accent); } }
+}
+
+.br-booking {
+  padding: 2rem;
+  border: 1px solid var(--br-line);
+  background: var(--bee-base-200);
+  scroll-margin-top: 6rem;
+
+  &-price { margin-bottom: 2rem; font-size: .875rem; strong { display: block; font-size: var(--bee-fs-h2, 1.75rem); font-weight: 200; } }
+  &-specs { margin: 0 0 2rem; border-top: 1px solid var(--br-line); > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--br-line); } dt { font-size: .75rem; font-weight: 600; text-transform: uppercase; } dd { margin: 0; font-size: .875rem; text-align: end; } }
+  &-note { margin: 1rem 0 0; font-size: .75rem; }
+}
+
+// Typed content of an article.
+.br-prose {
+  > :last-child { margin-bottom: 0; }
+  p { margin-bottom: 1.25rem; }
+  h2 { margin: 3rem 0 1rem; font-size: var(--bee-fs-h4, 1.5rem); font-weight: 300; }
+  h3 { margin: 2rem 0 .5rem; font-size: 1.25rem; font-weight: 700; }
+  a:not(.btn) { color: inherit; text-decoration: underline; }
+  li { margin-bottom: .35rem; }
+  figure { margin: 2rem 0; }
+  img { width: 100%; }
+  figcaption { margin-top: .75rem; font-size: .75rem; }
+  blockquote { margin: 3rem 0; padding-inline-start: 2rem; border-inline-start: 1px solid var(--bee-accent); font-size: var(--bee-fs-h4, 1.5rem); font-weight: 200; line-height: 1.4; letter-spacing: 0; }
+  > p:first-child { font-size: 1.25rem; font-weight: 300; line-height: 1.5; letter-spacing: 0; }
+}
+
+.br-story {
+  &-head { max-width: 48rem; margin-inline: auto; padding-block: 4rem; text-align: center; h1 { margin: 2rem 0 0; font-size: var(--bee-fs-h2, 1.75rem); font-weight: 200; } @include media-breakpoint-down(md) { padding-block: 2.5rem; } }
+  &-meta { margin-top: 2rem; font-size: .75rem; text-transform: uppercase; }
+  &-cover img { width: 100%; max-height: 44rem; object-fit: cover; }
+  &-body { max-width: 44rem; margin-inline: auto; }
+  &-share { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--br-line); font-size: .875rem; a { color: inherit; } }
+  .tags a { border-radius: 0; padding: .1rem .6rem; font-size: .75rem; border-color: currentColor; }
+}
+
+.br-author { margin-top: 3rem; padding: 2rem; background: var(--bee-custom-1, #cbc0ad); color: #333; img { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; } p { margin: .25rem 0 0; font-size: .875rem; } }
+
+.br-pagination {
+  margin-top: 4rem;
+  .pagination {
+    --bs-pagination-bg: transparent;
+    --bs-pagination-color: currentColor;
+    --bs-pagination-border-color: transparent;
+    --bs-pagination-hover-bg: transparent;
+    --bs-pagination-hover-color: currentColor;
+    --bs-pagination-hover-border-color: currentColor;
+    --bs-pagination-active-bg: transparent;
+    --bs-pagination-active-color: currentColor;
+    --bs-pagination-active-border-color: currentColor;
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: transparent;
+    --bs-pagination-disabled-color: currentColor;
+    --bs-pagination-border-radius: 0;
+    justify-content: center;
+    gap: .5rem;
+    margin: 0;
+  }
+  .page-item.disabled { opacity: .35; }
+  .page-link { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; font-size: .875rem; }
+  .counter { display: none; }
+}

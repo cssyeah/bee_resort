@@ -1,0 +1,48 @@
+@use "sass:color";
+
+// Emit "--bee-name: #hex; --bee-name-rgb: r, g, b" for each color of a map.
+@mixin bee-palette($map) {
+  @each $name, $value in $map {
+    --bee-#{$name}: #{$value};
+    --bee-#{$name}-rgb: #{color.red($value)}, #{color.green($value)}, #{color.blue($value)};
+  }
+}
+
+// Above the mobile-menu breakpoint chosen in the admin.
+@mixin bee-desktop-nav {
+  @each $name, $width in $bee-nav-breakpoints {
+    @media (min-width: $width) {
+      .nav-bp-#{$name} & { @content; }
+    }
+  }
+}
+
+// Below it.
+@mixin bee-mobile-nav {
+  @each $name, $width in $bee-nav-breakpoints {
+    @media (max-width: ($width - .02)) {
+      .nav-bp-#{$name} & { @content; }
+    }
+  }
+}
+
+// One control size on an element and its children (.bee-ctl-*, .btn-*, .form-control-*, .input-group-*):
+// height, font size, side padding, and the top / bottom padding worked out from the height
+// (line height 1.5, 1px borders), as the plugin does for the size chosen in the Elements tab.
+@mixin bee-ctl($size) {
+  --bee-ctl-h: var(--bee-ctl-#{$size}-h);
+  --bee-ctl-fs: var(--bee-ctl-#{$size}-fs);
+  --bee-ctl-py: calc((var(--bee-ctl-#{$size}-h) - var(--bee-ctl-#{$size}-fs) * 1.5 - 2px) / 2);
+  --bee-ctl-px: var(--bee-ctl-#{$size}-px);
+  --bee-ctl-px-input: var(--bee-ctl-#{$size}-px-input);
+}
+
+// Radius of a control: never more than half its height (a 32px radius on a 36px input is a capsule).
+@function bee-ctl-radius($radius) {
+  @return min(#{$radius}, calc(var(--bee-ctl-h, 2.5rem) / 2));
+}
+
+@mixin bee-focus-ring {
+  outline: 2px solid var(--bee-secondary);
+  outline-offset: 2px;
+}

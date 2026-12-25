@@ -1,0 +1,7 @@
+# The admin modules import each other without a version (?2.0.x is only on index.js):
+# browsers must check them again on every load (a 304 when nothing changed), or an update keeps old code.
+<IfModule mod_headers.c>
+    <FilesMatch "\.js$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,69 @@
+// Sass configuration. Only build-time values live here; runtime values are CSS variables.
+
+// Bootstrap features
+$enable-shadows:            false;
+$enable-gradients:          false;
+$enable-negative-margins:   false;
+$enable-dark-mode:          true;
+$color-mode-type:           data;   // [data-bs-theme="dark"], set by the Bee runtime
+$enable-smooth-scroll:      false;  // handled in base with prefers-reduced-motion
+$enable-rfs:                true;
+
+// Static fallbacks for Bootstrap's Sass math (real colors are --bee-* at runtime)
+$primary:    #333333;
+$secondary:  #47614d;
+$success:    #47614d;
+$info:       #261f3e;
+$warning:    #b76e00;
+$danger:     #d92d20;
+$light:      #ffffff;
+$dark:       #333333;
+
+$body-color:     #333333;
+$border-color:   #d2d1cb;
+$border-radius:     .5rem;
+$border-radius-sm:  .375rem;
+$border-radius-lg:  .75rem;
+
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+$headings-font-weight:   700;
+$link-decoration:        none;
+$link-hover-decoration:  underline;
+
+$input-btn-focus-width:  .2rem;
+$btn-font-weight:        600;
+$btn-padding-y:          .625rem;
+$btn-padding-x:          1.125rem;
+
+// Preset scales (Advanced Settings > Elements): the VALUES live in bee.json ("scales"), the plugin writes
+// them as CSS variables (css/generated/style-<id>.css), so retuning a scale needs no recompile:
+//   --bee-radius-<step>   every step of the radius scale (px, even numbers)
+//   --bee-radius          the style's corner radius; --bee-radius-btn / -input / -card per element
+//   --bee-ctl-<size>-h / -fs / -px / -px-input   the size classes xs ... xxl, RELATIVE to the size chosen
+//                                                 (md = chosen, sm one step lower, lg one higher on the ladder of bee.json)
+//   --bee-ctl-h / -fs / -py / -px / -px-input     the size in use
+// Here only the NAMES, for the helper classes (utilities/_utilities.scss). Add a step in both places.
+$bee-radius-steps: none, 2xs, xs, sm, md, lg, xl, 2xl, 3xl, pill;
+$bee-control-steps: xs, sm, md, lg, xl, xxl;
+
+// Breakpoints and container (container width is runtime: --bee-container)
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+$container-max-widths: (sm: 100%);
+$grid-gutter-width: 1.5rem;
+
+// Default palette, mirrors bee.json. Used only when the Bee plugin is off.
+$bee-light: (
+  primary: #333333, on-primary: #f7f7f2, secondary: #47614d, on-secondary: #f7f7f2, accent: #d9b57d, on-accent: #333333, neutral: #f7f7f2, on-neutral: #333333, base-100: #f7f7f2, base-200: #ffffff, base-300: #d2d1cb, base-content: #333333, muted: #6b655f, info: #261f3e, success: #47614d, warning: #b76e00, danger: #d92d20,
+);
+$bee-dark: (
+  primary: #f7f7f2, on-primary: #333333, secondary: #a9c4af, on-secondary: #232323, accent: #d9b57d, on-accent: #333333, neutral: #f7f7f2, on-neutral: #333333, base-100: #232323, base-200: #2d2d2d, base-300: #4c4a47, base-content: #f7f7f2, muted: #b8b1a8, info: #b9b0dc, success: #7fae8a, warning: #f5b544, danger: #ff7a6e,
+);
+$bee-roles: (
+  body-bg: base-100, body-color: base-content, heading-color: base-content, muted-color: muted,
+  border-color: base-300, link-color: base-content, link-hover-color: primary, link-active-color: primary,
+  btn-bg: primary, btn-color: on-primary, header-bg: base-100, header-color: base-content,
+  footer-bg: base-content, footer-color: base-100, footer-link-color: base-100, footer-link-hover-color: accent,
+);
+
+// Navigation breakpoints offered in the admin (body.nav-bp-*)
+$bee-nav-breakpoints: (md: 768px, lg: 992px, xl: 1200px);

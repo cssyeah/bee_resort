@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <title>Cards (grid, slider, rows)</title>
+  <categories>
+    <value>Cards</value>
+  </categories>
+  <assets>
+    <scripts></scripts>
+    <stylesheets></stylesheets>
+  </assets>
+  <fields>
+    <fieldset name="source" label="Items">
+      <field name="source" type="list" default="manual" label="Items from">
+        <option value="manual">This module</option>
+        <option value="articles">Articles of a category</option>
+      </field>
+      <field name="catid" type="category" label="Category" showon="source:articles" description="Sub categories are included." extension="com_content" multiple="true" layout="joomla.form.field.list-fancy-select" />
+      <field name="count" type="number" label="Number of articles" showon="source:articles" description="0 = all" default="3" min="0" max="60" />
+      <field name="ordering" type="list" default="manual" label="Order" showon="source:articles">
+        <option value="manual">Article order</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title</option>
+        <option value="random">Random</option>
+      </field>
+      <field name="featured" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Featured articles only" showon="source:articles">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="meta" type="text" label="Details line" showon="source:articles" description="Custom field names, and category, date, price. Example: room-size, room-guests" />
+      <field name="button_label" type="text" label="Button label" showon="source:articles" default="Discover" />
+      <field name="items" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable" buttons="add,remove,move" label="Items" showon="source:manual">
+        <form>
+          <field name="image" type="media" label="Image" />
+          <field name="alt" type="text" label="Image description" />
+          <field name="tag" type="text" label="Tag on the image" />
+          <field name="label" type="text" label="Label" />
+          <field name="title" type="text" label="Title" />
+          <field name="meta" type="text" label="Details line" description="Separate with | : 55 m² | 2 guests" />
+          <field name="text" type="textarea" label="Text" rows="3" filter="safehtml" />
+          <field name="price_prefix" type="text" label="Before the price" hint="From" />
+          <field name="price" type="text" label="Price" />
+          <field name="price_suffix" type="text" label="After the price" hint="/ night" />
+          <field name="category" type="text" label="Filter category" />
+          <field name="link" type="text" label="Link" description="A full URL, or index.php?Itemid=101" />
+          <field name="button" type="text" label="Button label" />
+        </form>
+      </field>
+    </fieldset>
+    <fieldset name="display" label="Display">
+      <field name="heading_position" type="list" default="aside" label="Heading position" description="The heading itself (Sub Title, Section Title, Description, More Button) is in the Extra Settings tab.">
+        <option value="aside">Side column</option>
+        <option value="top">Above, buttons at the end</option>
+        <option value="center">Above, centered</option>
+        <option value="none">Hidden</option>
+      </field>
+      <field name="heading_sticky" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Heading follows the scroll" showon="heading_position:aside">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="display" type="list" default="grid" label="Items as">
+        <option value="grid">Grid</option>
+        <option value="slider">Slider</option>
+        <option value="rows">Rows, image left / right</option>
+      </field>
+      <field name="columns" type="list" default="3" label="Columns" showon="display!:rows" description="On large screens. Tablets: 2, phones: 1.">
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </field>
+      <field name="card_style" type="list" default="plain" label="Card style" showon="display!:rows">
+        <option value="plain">Plain</option>
+        <option value="boxed">Box</option>
+        <option value="caption">Image + caption</option>
+      </field>
+      <field name="ratio" type="list" default="4x3" label="Image ratio">
+        <option value="4x3">4:3</option>
+        <option value="16x10">16:10</option>
+        <option value="3x4">3:4</option>
+        <option value="4x5">4:5</option>
+        <option value="1x1">1:1</option>
+        <option value="tall">Fixed height</option>
+      </field>
+      <field name="title_style" type="list" default="light" label="Title style">
+        <option value="light">Large, light</option>
+        <option value="regular">Medium</option>
+        <option value="caps">Small capitals</option>
+      </field>
+      <field name="meta_position" type="list" default="below" label="Details line" showon="show_meta:1">
+        <option value="below">Under the title</option>
+        <option value="above">Above the title</option>
+      </field>
+      <field name="button_style" type="list" default="btn-link" label="Button style" showon="show_button:1">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+      <field name="card_button2" type="text" label="Second button on each card" showon="show_button:1" description="Label, for example Book. Empty: no second button." />
+      <field name="card_button2_url" type="text" label="Second button URL" showon="show_button:1" description="#book is added to the link of the card." />
+    </fieldset>
+    <fieldset name="parts" label="Show / hide">
+      <field name="show_image" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Image">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_tag" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Tag">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_label" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Label">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_title" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Title">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_meta" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Details line">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_text" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Text">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_price" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Price">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_button" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Button">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_filter" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Filter buttons" showon="display:grid">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+    </fieldset>
+    <fieldset name="button2" label="Second button">
+      <field name="btn2_label" type="text" label="Label" />
+      <field name="btn2_url" type="text" label="URL" description="A full URL, #anchor, or index.php?Itemid=101 for a menu item." />
+      <field name="btn2_type" type="list" default="btn-secondary" label="Type">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+    </fieldset>
+  </fields>
+</form>

@@ -1,0 +1,47 @@
+// Small UI controls rendered by the Bee plugin layouts.
+
+.bee-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--bee-ctl-h, 2.5rem);
+  height: var(--bee-ctl-h, 2.5rem);
+  padding: 0;
+  border: 1px solid var(--bs-border-color);
+  border-radius: #{bee-ctl-radius(var(--bee-radius-btn, var(--bs-border-radius)))};
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+
+  &:hover { background: var(--bee-base-200); border-color: var(--bee-base-content); }
+}
+
+.bee-scheme-toggle {
+  &-light { display: none; }
+  [data-bee-scheme="dark"] & {
+    .bee-scheme-toggle-dark  { display: none; }
+    .bee-scheme-toggle-light { display: block; }
+  }
+}
+
+.bee-to-top {
+  position: fixed;
+  inset-inline-end: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 50%;
+  background: var(--bee-body-bg);
+  color: var(--bee-body-color);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(.5rem);
+  transition: opacity .2s, transform .2s, visibility .2s;
+
+  &.is-visible { opacity: 1; visibility: visible; transform: none; }
+  &:hover { border-color: var(--bee-base-content); }
+}

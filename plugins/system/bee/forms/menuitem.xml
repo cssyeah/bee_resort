@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="params">
+        <fieldset name="bee" label="PLG_SYSTEM_BEE_MENUITEM_FIELDSET">
+            <field name="bee_icon" type="text" default="" label="PLG_SYSTEM_BEE_MENUITEM_ICON" description="PLG_SYSTEM_BEE_MENUITEM_ICON_DESC" hint="fa-solid fa-house" />
+            <field name="bee_desc" type="text" default="" maxlength="120" filter="string" label="PLG_SYSTEM_BEE_MENUITEM_DESC" description="PLG_SYSTEM_BEE_MENUITEM_DESC_DESC" />
+            <field name="bee_mega_note" type="note" class="alert alert-info" description="PLG_SYSTEM_BEE_MENUITEM_MEGA_MOVED" />
+        </fieldset>
+
+        <!-- Same name as Joomla's "Page Display" tab: these fields are added to that tab. -->
+        <fieldset name="page-options">
+            <field name="bee_masthead_desc" type="textarea" rows="3" filter="safehtml" label="PLG_SYSTEM_BEE_MENUITEM_MASTHEAD_DESCRIPTION" description="PLG_SYSTEM_BEE_MENUITEM_MASTHEAD_DESCRIPTION_DESC" />
+            <field name="bee_masthead_bg" type="color" default="" label="PLG_SYSTEM_BEE_MENUITEM_MASTHEAD_BG" description="PLG_SYSTEM_BEE_MENUITEM_MASTHEAD_BG_DESC" />
+            <field name="bee_masthead_image" type="media" default="" label="PLG_SYSTEM_BEE_MENUITEM_MASTHEAD_IMAGE" description="PLG_SYSTEM_BEE_MENUITEM_MASTHEAD_IMAGE_DESC" />
+        </fieldset>
+    </fields>
+</form>

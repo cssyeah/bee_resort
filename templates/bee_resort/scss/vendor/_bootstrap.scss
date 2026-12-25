@@ -1,0 +1,44 @@
+// Bootstrap 5.3 from Joomla core: media/vendor/bootstrap/scss
+// Path is relative to this file: templates/bee_resort/scss/vendor/
+// Comment out a line to drop a component; nothing else needs to change.
+
+// Required
+@import "../../../../media/vendor/bootstrap/scss/functions";
+@import "../../../../media/vendor/bootstrap/scss/variables";
+@import "../../../../media/vendor/bootstrap/scss/variables-dark";
+@import "../../../../media/vendor/bootstrap/scss/maps";
+@import "../../../../media/vendor/bootstrap/scss/mixins";
+@import "../../../../media/vendor/bootstrap/scss/utilities";
+
+// Layout & content
+@import "../../../../media/vendor/bootstrap/scss/root";
+@import "../../../../media/vendor/bootstrap/scss/reboot";
+@import "../../../../media/vendor/bootstrap/scss/type";
+@import "../../../../media/vendor/bootstrap/scss/images";
+@import "../../../../media/vendor/bootstrap/scss/containers";
+@import "../../../../media/vendor/bootstrap/scss/grid";
+@import "../../../../media/vendor/bootstrap/scss/tables";
+@import "../../../../media/vendor/bootstrap/scss/forms";
+
+// Components used by Joomla core layouts
+@import "../../../../media/vendor/bootstrap/scss/buttons";
+@import "../../../../media/vendor/bootstrap/scss/button-group";
+@import "../../../../media/vendor/bootstrap/scss/transitions";
+@import "../../../../media/vendor/bootstrap/scss/dropdown";
+@import "../../../../media/vendor/bootstrap/scss/accordion";
+@import "../../../../media/vendor/bootstrap/scss/nav";
+@import "../../../../media/vendor/bootstrap/scss/card";
+@import "../../../../media/vendor/bootstrap/scss/breadcrumb";
+@import "../../../../media/vendor/bootstrap/scss/pagination";
+@import "../../../../media/vendor/bootstrap/scss/badge";
+@import "../../../../media/vendor/bootstrap/scss/alert";
+@import "../../../../media/vendor/bootstrap/scss/list-group";
+@import "../../../../media/vendor/bootstrap/scss/close";
+
+// Not included (Bee has its own or Joomla loads them on demand):
+// navbar, offcanvas, modal, carousel, tooltip, popover, toasts,
+// progress, spinners, placeholders.
+
+// Helpers & utilities
+@import "../../../../media/vendor/bootstrap/scss/helpers";
+@import "../../../../media/vendor/bootstrap/scss/utilities/api";

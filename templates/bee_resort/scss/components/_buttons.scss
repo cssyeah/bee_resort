@@ -1,0 +1,75 @@
+// Buttons follow the tokens at runtime: Bootstrap's per-variant --bs-btn-* are re-pointed to --bee-*.
+
+.btn {
+  --bs-btn-border-radius: #{bee-ctl-radius(var(--bee-radius-btn, var(--bs-border-radius)))};
+  --bs-btn-focus-box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color);
+  transition: background-color .15s, border-color .15s, color .15s;
+
+  // Control size (Elements tab): same height as the form fields. .btn = .btn-md = the size chosen there;
+  // .btn-xs / -sm / -lg / -xl / -xxl are steps of the ladder around it, so they follow it.
+  &:where(:not(.btn-link)) {
+    --bs-btn-padding-y: var(--bee-ctl-py);
+    --bs-btn-padding-x: var(--bee-ctl-px);
+    --bs-btn-font-size: var(--bee-ctl-fs);
+    --bs-btn-line-height: 1.5;
+  }
+
+  @each $size in $bee-control-steps {
+    &:where(.btn-#{$size}) { @include bee-ctl($size); }
+  }
+}
+
+// .btn-group-sm / -lg: Bootstrap sets the padding of the buttons inside (two classes), give it back to the ladder.
+@each $size in $bee-control-steps {
+  .btn-group-#{$size} { @include bee-ctl($size); }
+  .btn-group-#{$size} > .btn:where(:not(.btn-link)) {
+    --bs-btn-padding-y: var(--bee-ctl-py);
+    --bs-btn-padding-x: var(--bee-ctl-px);
+    --bs-btn-font-size: var(--bee-ctl-fs);
+  }
+}
+
+@mixin bee-btn($bg, $color) {
+  --bs-btn-bg: #{$bg};
+  --bs-btn-border-color: #{$bg};
+  --bs-btn-color: #{$color};
+  --bs-btn-hover-bg: color-mix(in srgb, #{$bg} 86%, #{$color});
+  --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+  --bs-btn-hover-color: #{$color};
+  --bs-btn-active-bg: color-mix(in srgb, #{$bg} 78%, #{$color});
+  --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  --bs-btn-active-color: #{$color};
+  --bs-btn-disabled-bg: #{$bg};
+  --bs-btn-disabled-border-color: #{$bg};
+  --bs-btn-disabled-color: #{$color};
+}
+
+@mixin bee-btn-outline($color) {
+  --bs-btn-color: #{$color};
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: var(--bee-base-200);
+  --bs-btn-hover-border-color: #{$color};
+  --bs-btn-hover-color: #{$color};
+  --bs-btn-active-bg: var(--bee-base-300);
+  --bs-btn-active-border-color: #{$color};
+  --bs-btn-active-color: #{$color};
+}
+
+.btn-primary   { @include bee-btn(var(--bee-btn-bg), var(--bee-btn-color)); }
+// Joomla core uses .btn-secondary for minor actions (read more, password toggle): keep it quiet.
+.btn-secondary { @include bee-btn-outline(var(--bee-base-content)); }
+.btn-blue      { @include bee-btn(var(--bee-secondary), var(--bee-on-secondary)); }
+.btn-accent    { @include bee-btn(var(--bee-accent), var(--bee-on-accent)); }
+.btn-success   { @include bee-btn(var(--bee-success), #fff); }
+.btn-danger    { @include bee-btn(var(--bee-danger), #fff); }
+.btn-info      { @include bee-btn(var(--bee-info), #fff); }
+.btn-warning   { @include bee-btn(var(--bee-warning), #fff); }
+.btn-light     { @include bee-btn(var(--bee-base-200), var(--bee-base-content)); }
+.btn-dark      { @include bee-btn(var(--bee-base-content), var(--bee-base-100)); }
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-dark,
+.btn-outline-light { @include bee-btn-outline(var(--bee-base-content)); }
+.btn-outline-danger { @include bee-btn-outline(var(--bee-danger)); }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tab "Section" added to every site module by the Bee framework (System - Bee). -->
+<form>
+    <fields name="params">
+        <fieldset name="bee_section" label="TPL_BEE_RESORT_MOD_SECTION">
+            <field name="bee_theme" type="list" default="" label="TPL_BEE_RESORT_MOD_THEME" description="TPL_BEE_RESORT_MOD_THEME_DESC">
+                <option value="">TPL_BEE_RESORT_THEME_LIGHT</option>
+                <option value="white">TPL_BEE_RESORT_THEME_WHITE</option>
+                <option value="gold">TPL_BEE_RESORT_THEME_GOLD</option>
+                <option value="green">TPL_BEE_RESORT_THEME_GREEN</option>
+                <option value="charcoal">TPL_BEE_RESORT_THEME_CHARCOAL</option>
+            </field>
+            <field name="bee_view" type="list" default="" label="TPL_BEE_RESORT_MOD_VIEW" description="TPL_BEE_RESORT_MOD_VIEW_DESC">
+                <option value="">TPL_BEE_RESORT_VIEW_ALL</option>
+                <option value="list">TPL_BEE_RESORT_VIEW_LIST</option>
+                <option value="detail">TPL_BEE_RESORT_VIEW_DETAIL</option>
+            </field>
+            <field name="bee_anchor" type="text" default="" hint="rooms" label="TPL_BEE_RESORT_MOD_ANCHOR" description="TPL_BEE_RESORT_MOD_ANCHOR_DESC" />
+        </fieldset>
+    </fields>
+</form>

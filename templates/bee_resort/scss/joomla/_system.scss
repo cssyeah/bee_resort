@@ -1,0 +1,93 @@
+// System messages, pagination, breadcrumbs, error page.
+
+joomla-alert {
+  display: block;
+  position: relative;
+  margin-bottom: 1rem;
+  padding: 1rem 3rem 1rem 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-inline-start: 4px solid var(--bee-info);
+  border-radius: var(--bs-border-radius);
+  background: var(--bee-body-bg);
+
+  &[type="success"] { border-inline-start-color: var(--bee-success); }
+  &[type="warning"] { border-inline-start-color: var(--bee-warning); }
+  &[type="danger"], &[type="error"] { border-inline-start-color: var(--bee-danger); }
+
+  .alert-heading { font-weight: 700; margin-bottom: .25rem; }
+  .joomla-alert--close,
+  .joomla-alert-button--close {
+    position: absolute;
+    top: .625rem;
+    inset-inline-end: .75rem;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+#system-message-container:empty { display: none; }
+
+.pagination {
+  --bs-pagination-color: var(--bee-body-color);
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-color: var(--bs-border-color);
+  --bs-pagination-hover-color: var(--bee-body-color);
+  --bs-pagination-hover-bg: var(--bee-base-200);
+  --bs-pagination-hover-border-color: var(--bs-border-color);
+  --bs-pagination-active-color: var(--bee-on-primary);
+  --bs-pagination-active-bg: var(--bee-primary);
+  --bs-pagination-active-border-color: var(--bee-primary);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-color: var(--bee-muted-color);
+  --bs-pagination-disabled-border-color: var(--bs-border-color);
+  --bs-pagination-focus-box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color);
+  gap: .25rem;
+  flex-wrap: wrap;
+
+  .page-link { border-radius: var(--bs-border-radius) !important; }
+}
+
+.pagination__wrapper,
+.com-content-category-blog__navigation { margin-top: 2rem; }
+.counter { color: var(--bee-muted-color); font-size: .875rem; }
+
+.breadcrumb {
+  --bs-breadcrumb-margin-bottom: 1.5rem;
+  --bs-breadcrumb-item-active-color: var(--bee-muted-color);
+  --bs-breadcrumb-divider-color: var(--bee-muted-color);
+  font-size: .875rem;
+  a { color: inherit; }
+}
+
+.badge.bg-info,
+.badge.bg-secondary { background: var(--bee-base-200) !important; color: var(--bee-base-content); border: 1px solid var(--bs-border-color); }
+
+// Error page (error.php).
+.bee-error {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+
+  &-box { max-width: 36rem; }
+  &-code {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .25rem .875rem;
+    border-radius: var(--bee-radius-pill);
+    background: var(--bee-accent);
+    color: var(--bee-on-accent);
+    font-weight: 800;
+  }
+  &-title { margin-bottom: 1.5rem; }
+  &-debug { margin-top: 2rem; text-align: start; font-size: .8125rem; overflow: auto; }
+}
+
+.bee-component { padding: 1.5rem; }
+
+.mod-breadcrumbs.breadcrumb { padding: 0 !important; }

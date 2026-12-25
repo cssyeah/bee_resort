@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+  <title>Content / Image + text / Banner</title>
+  <categories>
+    <value>Content</value>
+  </categories>
+  <assets>
+    <scripts></scripts>
+    <stylesheets></stylesheets>
+  </assets>
+  <fields>
+    <fieldset name="content" label="Content">
+      <field name="arrangement" type="list" default="aside" label="Arrangement" description="Banner: Centered + Module Background Image in the Extra Settings tab.">
+        <option value="aside">Heading on the side, text</option>
+        <option value="media-start">Image on the left, text</option>
+        <option value="media-end">Text, image on the right</option>
+        <option value="aside-media">Heading on the side, wide image</option>
+        <option value="center">Centered (statement, quote, banner)</option>
+        <option value="inline">No section (column of the footer, sidebar)</option>
+      </field>
+      <field name="min_height" type="list" default="" label="Banner height" showon="arrangement:center">
+        <option value="">Auto</option>
+        <option value="34">Medium</option>
+        <option value="48">Tall</option>
+      </field>
+      <field name="image" type="media" label="Image" showon="arrangement:media-start,media-end,aside-media" />
+      <field name="image_alt" type="text" label="Image description" showon="arrangement:media-start,media-end,aside-media" />
+      <field name="image_ratio" type="list" default="4x5" label="Image ratio" showon="arrangement:media-start,media-end,aside-media">
+        <option value="4x5">4:5</option>
+        <option value="4x3">4:3</option>
+        <option value="16x10">16:10</option>
+        <option value="1x1">1:1</option>
+      </field>
+      <field name="body" type="editor" label="Text" showon="arrangement!:aside-media" buttons="false" height="220" filter="safehtml" />
+      <field name="hours" type="text" label="Opening hours / note" description="Shown when &quot;Hours&quot; is on." />
+      <field name="quote" type="textarea" label="Quote" showon="arrangement:center" rows="3" filter="safehtml" />
+      <field name="author" type="text" label="Quote author" showon="arrangement:center" />
+      <field name="role" type="text" label="Author role" showon="arrangement:center" />
+    </fieldset>
+    <fieldset name="parts" label="Show / hide">
+      <field name="show_image" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Image">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_text" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Text">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="lead" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Large first paragraph" showon="show_text:1">
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+      </field>
+      <field name="show_hours" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Hours / note">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_quote" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Quote">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_author" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Quote author">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_buttons" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Buttons">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+      <field name="show_newsletter" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Newsletter form">
+        <option value="0">JHIDE</option>
+        <option value="1">JSHOW</option>
+      </field>
+    </fieldset>
+    <fieldset name="button2" label="Second button">
+      <field name="btn2_label" type="text" label="Label" />
+      <field name="btn2_url" type="text" label="URL" description="A full URL, #anchor, or index.php?Itemid=101 for a menu item." />
+      <field name="btn2_type" type="list" default="btn-secondary" label="Type">
+        <option value="btn-secondary">Light</option>
+        <option value="btn-primary">Dark</option>
+        <option value="btn-outline-primary">Outline</option>
+        <option value="btn-warning">Gold</option>
+        <option value="btn-link">Text link</option>
+      </field>
+    </fieldset>
+    <fieldset name="newsletter" label="Newsletter form">
+      <field name="news_action" type="url" label="Form URL of your mailing service" showon="show_newsletter:1" description="Mailchimp, Brevo, AcyMailing... Empty: demo mode, the thank-you message is shown but no address is sent or stored." />
+      <field name="news_field" type="text" label="Name of the email field" showon="show_newsletter:1" description="Mailchimp: EMAIL" default="EMAIL" />
+      <field name="news_placeholder" type="text" label="Placeholder" showon="show_newsletter:1" />
+      <field name="news_button" type="text" label="Button label" showon="show_newsletter:1" />
+      <field name="news_thanks" type="text" label="Thank-you message" showon="show_newsletter:1" />
+    </fieldset>
+  </fields>
+</form>

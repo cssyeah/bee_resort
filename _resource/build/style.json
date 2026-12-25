@@ -1,0 +1,13 @@
+{
+  "logo_text": "MARÉ", "logo_slogan": "Resort & Spa",
+  "fs_base": "1rem", "fw_base": "400", "lh_base": "1.6", "ls_base": "0.1em",
+  "fw_heading": "200", "lh_heading": "1.4", "ls_heading": "0",
+  "fs_h1": "clamp(2.25rem, 1.65rem + 2.5vw, 3.5rem)", "fs_h2": "clamp(1.5rem, 1.38rem + .5vw, 1.75rem)", "fs_h3": "clamp(1.5rem, 1.38rem + .5vw, 1.75rem)",
+  "fs_h4": "clamp(1.25rem, 1.13rem + .5vw, 1.5rem)", "fs_h5": "1.25rem", "fs_h6": ".875rem",
+  "fs_nav": ".875rem", "fw_nav": "400", "lh_nav": "1.6", "ls_nav": "0.1em",
+  "header_sticky": "1", "header_overlay": "all", "scheme_toggle": "0", "scheme_default": "light", "back_to_top": "1",
+  "nav_trigger": "hover", "nav_breakpoint": "xl", "offcanvas_side": "end", "offcanvas_effect": "overlay", "offcanvas_submenu": "accordion", "offcanvas_width": "full",
+  "container_width": "custom", "container_width_custom": "1696px", "gutter": "32",
+  "radius": "none", "radius_btn": "none", "radius_input": "none", "radius_card": "none", "control_size": "40",
+  "load_fontawesome": "0"
+}

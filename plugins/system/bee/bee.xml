@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_bee</name>
+    <author>Bee Framework</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Bee Framework</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_BEE_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\Plugin\System\Bee</namespace>
+    <files>
+        <folder plugin="bee">services</folder>
+        <folder>src</folder>
+        <folder>forms</folder>
+        <folder>layouts</folder>
+        <folder>language</folder>
+        <folder>media</folder>
+        <filename>joomla.asset.json</filename>
+        <!-- media/: css, js, data, images. An update copies over it and never empties it, so media/cache/
+             (Optimize CSS / JS) stays: leave it out of the package. -->
+    </files>
+</extension>
